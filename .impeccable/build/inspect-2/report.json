@@ -1,0 +1,1584 @@
+{
+  "tool": "comp-spec inspect-map",
+  "version": 1,
+  "referenceOnly": true,
+  "stateChanged": false,
+  "comp": ".impeccable/mocks/comp-b.png",
+  "compSize": {
+    "width": 1376,
+    "height": 768
+  },
+  "inputRegionCount": 21,
+  "regions": [
+    {
+      "id": "brand-logo",
+      "kind": "plate",
+      "note": "Lyl Laban blue-in-white-cloud splash logo with blue droplets",
+      "grid": null,
+      "box": {
+        "x": 0.0327,
+        "y": 0.0156,
+        "w": 0.1047,
+        "h": 0.138
+      },
+      "px": {
+        "x": 45,
+        "y": 12,
+        "w": 144,
+        "h": 106
+      },
+      "aspect": 1.3585,
+      "palette": [
+        {
+          "hex": "#f6f8f1",
+          "coverage": 0.7465
+        },
+        {
+          "hex": "#417aa5",
+          "coverage": 0.1418
+        },
+        {
+          "hex": "#618497",
+          "coverage": 0.0475
+        },
+        {
+          "hex": "#a0bdcd",
+          "coverage": 0.0405
+        },
+        {
+          "hex": "#cae5f1",
+          "coverage": 0.0237
+        }
+      ],
+      "detail": {
+        "energy": 21.8525
+      },
+      "medium": "raster",
+      "plate": "assets/plates/brand-logo.png",
+      "text": null,
+      "number": 1,
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 0,
+        "totalPixels": 15264,
+        "remainingPixels": 15264,
+        "excludedFraction": 0.0,
+        "fullyExcluded": false,
+        "regions": [],
+        "ignoredContainers": []
+      },
+      "cropPath": "region-1.png",
+      "referencePath": "reference-1.png"
+    },
+    {
+      "id": "nav-desserts",
+      "kind": "control",
+      "note": "Uppercase navigation link DESSERTS in Deep Cocoa",
+      "grid": null,
+      "reviewGroup": "nav-link",
+      "box": {
+        "x": 0.3459,
+        "y": 0.0547,
+        "w": 0.0908,
+        "h": 0.0443
+      },
+      "px": {
+        "x": 476,
+        "y": 42,
+        "w": 125,
+        "h": 34
+      },
+      "aspect": 3.6765,
+      "palette": [
+        {
+          "hex": "#f7f6e8",
+          "coverage": 0.6554
+        },
+        {
+          "hex": "#311c10",
+          "coverage": 0.1932
+        },
+        {
+          "hex": "#786860",
+          "coverage": 0.0637
+        },
+        {
+          "hex": "#aa9e94",
+          "coverage": 0.0498
+        },
+        {
+          "hex": "#554539",
+          "coverage": 0.0378
+        }
+      ],
+      "detail": {
+        "energy": 42.6568
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 2,
+      "cropPath": "region-2.png"
+    },
+    {
+      "id": "nav-juices",
+      "kind": "control",
+      "note": "Uppercase navigation link JUICES in Deep Cocoa",
+      "grid": null,
+      "reviewGroup": "nav-link",
+      "box": {
+        "x": 0.4804,
+        "y": 0.0547,
+        "w": 0.0669,
+        "h": 0.0443
+      },
+      "px": {
+        "x": 661,
+        "y": 42,
+        "w": 92,
+        "h": 34
+      },
+      "aspect": 2.7059,
+      "palette": [
+        {
+          "hex": "#f7f7e8",
+          "coverage": 0.6855
+        },
+        {
+          "hex": "#2d1a0d",
+          "coverage": 0.1586
+        },
+        {
+          "hex": "#7f7165",
+          "coverage": 0.0645
+        },
+        {
+          "hex": "#c0b3a9",
+          "coverage": 0.0565
+        },
+        {
+          "hex": "#56473e",
+          "coverage": 0.0349
+        }
+      ],
+      "detail": {
+        "energy": 28.47
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 3,
+      "cropPath": "region-3.png"
+    },
+    {
+      "id": "nav-about",
+      "kind": "control",
+      "note": "Uppercase navigation link ABOUT in Deep Cocoa",
+      "grid": null,
+      "reviewGroup": "nav-link",
+      "box": {
+        "x": 0.5894,
+        "y": 0.0547,
+        "w": 0.0661,
+        "h": 0.0443
+      },
+      "px": {
+        "x": 811,
+        "y": 42,
+        "w": 91,
+        "h": 34
+      },
+      "aspect": 2.6765,
+      "palette": [
+        {
+          "hex": "#f8f7e9",
+          "coverage": 0.7154
+        },
+        {
+          "hex": "#321d10",
+          "coverage": 0.1816
+        },
+        {
+          "hex": "#706254",
+          "coverage": 0.0596
+        },
+        {
+          "hex": "#a2958a",
+          "coverage": 0.0271
+        },
+        {
+          "hex": "#dbd0c0",
+          "coverage": 0.0163
+        }
+      ],
+      "detail": {
+        "energy": 26.2626
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 4,
+      "cropPath": "region-4.png"
+    },
+    {
+      "id": "nav-contact",
+      "kind": "control",
+      "note": "Outlined Royal Splash Blue pill button reading CONTACT",
+      "grid": null,
+      "box": {
+        "x": 0.8416,
+        "y": 0.0339,
+        "w": 0.1265,
+        "h": 0.0859
+      },
+      "px": {
+        "x": 1158,
+        "y": 26,
+        "w": 174,
+        "h": 66
+      },
+      "aspect": 2.6364,
+      "palette": [
+        {
+          "hex": "#f5f8ed",
+          "coverage": 0.7912
+        },
+        {
+          "hex": "#28557d",
+          "coverage": 0.132
+        },
+        {
+          "hex": "#c3e1f5",
+          "coverage": 0.0304
+        },
+        {
+          "hex": "#1f589a",
+          "coverage": 0.0264
+        },
+        {
+          "hex": "#90b2cf",
+          "coverage": 0.02
+        }
+      ],
+      "detail": {
+        "energy": 31.9752
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 5,
+      "cropPath": "region-5.png"
+    },
+    {
+      "id": "headline-line-1",
+      "kind": "text",
+      "note": "Monumental uppercase condensed display row reading EGYPT'S MILK in deep Royal Splash Blue",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0988,
+        "y": 0.1693,
+        "w": 0.8096,
+        "h": 0.276
+      },
+      "px": {
+        "x": 136,
+        "y": 130,
+        "w": 1114,
+        "h": 212
+      },
+      "aspect": 5.2547,
+      "palette": [
+        {
+          "hex": "#0c4786",
+          "coverage": 0.4911
+        },
+        {
+          "hex": "#f7f8ea",
+          "coverage": 0.4113
+        },
+        {
+          "hex": "#b66d24",
+          "coverage": 0.0533
+        },
+        {
+          "hex": "#9f953a",
+          "coverage": 0.0276
+        },
+        {
+          "hex": "#97b2c9",
+          "coverage": 0.0166
+        }
+      ],
+      "detail": {
+        "energy": 57.6221
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 46 colours beyond its two main tones and soft shading across 56% of it. Drawn in code, this becomes a flat copy."
+        }
+      ],
+      "number": 6,
+      "cropPath": "region-6.png"
+    },
+    {
+      "id": "headline-word-egypts",
+      "kind": "text",
+      "note": "Solid deep Royal Splash Blue condensed uppercase word EGYPT'S behind the cup upper rim",
+      "grid": null,
+      "parentId": "headline-line-1",
+      "box": {
+        "x": 0.101,
+        "y": 0.1719,
+        "w": 0.4673,
+        "h": 0.2708
+      },
+      "px": {
+        "x": 139,
+        "y": 132,
+        "w": 643,
+        "h": 208
+      },
+      "aspect": 3.0913,
+      "palette": [
+        {
+          "hex": "#0d4785",
+          "coverage": 0.484
+        },
+        {
+          "hex": "#f7f8eb",
+          "coverage": 0.3832
+        },
+        {
+          "hex": "#b56d24",
+          "coverage": 0.0942
+        },
+        {
+          "hex": "#54210a",
+          "coverage": 0.0201
+        },
+        {
+          "hex": "#a3983a",
+          "coverage": 0.0185
+        }
+      ],
+      "detail": {
+        "energy": 38.3844
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 26 colours beyond its two main tones and soft shading across 63% of it. Drawn in code, this becomes a flat copy."
+        }
+      ],
+      "number": 7,
+      "cropPath": "region-7.png"
+    },
+    {
+      "id": "headline-word-milk",
+      "kind": "text",
+      "note": "Solid deep Royal Splash Blue condensed uppercase word MILK",
+      "grid": null,
+      "parentId": "headline-line-1",
+      "box": {
+        "x": 0.5974,
+        "y": 0.1719,
+        "w": 0.311,
+        "h": 0.2708
+      },
+      "px": {
+        "x": 822,
+        "y": 132,
+        "w": 428,
+        "h": 208
+      },
+      "aspect": 2.0577,
+      "palette": [
+        {
+          "hex": "#0c4785",
+          "coverage": 0.5446
+        },
+        {
+          "hex": "#f7f7ea",
+          "coverage": 0.4063
+        },
+        {
+          "hex": "#9d953c",
+          "coverage": 0.0229
+        },
+        {
+          "hex": "#184262",
+          "coverage": 0.0153
+        },
+        {
+          "hex": "#88a4bb",
+          "coverage": 0.011
+        }
+      ],
+      "detail": {
+        "energy": 25.5965
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 8,
+      "cropPath": "region-8.png"
+    },
+    {
+      "id": "headline-line-2",
+      "kind": "text",
+      "note": "Monumental uppercase condensed outlined display row reading CRAFTED FRESH",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.0538,
+        "y": 0.4401,
+        "w": 0.8968,
+        "h": 0.2591
+      },
+      "px": {
+        "x": 74,
+        "y": 338,
+        "w": 1234,
+        "h": 199
+      },
+      "aspect": 6.201,
+      "palette": [
+        {
+          "hex": "#f7f8eb",
+          "coverage": 0.7496
+        },
+        {
+          "hex": "#181c33",
+          "coverage": 0.083
+        },
+        {
+          "hex": "#1e3e64",
+          "coverage": 0.079
+        },
+        {
+          "hex": "#c9c1b7",
+          "coverage": 0.0462
+        },
+        {
+          "hex": "#9c9036",
+          "coverage": 0.0421
+        }
+      ],
+      "detail": {
+        "energy": 65.0871
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 55 colours beyond its two main tones and soft shading across 53% of it. Drawn in code, this becomes a flat copy."
+        }
+      ],
+      "number": 9,
+      "cropPath": "region-9.png"
+    },
+    {
+      "id": "headline-word-crafted",
+      "kind": "text",
+      "note": "Outlined condensed uppercase word CRAFTED crossing over the front of the cup",
+      "grid": null,
+      "parentId": "headline-line-2",
+      "box": {
+        "x": 0.0567,
+        "y": 0.4414,
+        "w": 0.5334,
+        "h": 0.2565
+      },
+      "px": {
+        "x": 78,
+        "y": 339,
+        "w": 734,
+        "h": 197
+      },
+      "aspect": 3.7259,
+      "palette": [
+        {
+          "hex": "#f7f7ea",
+          "coverage": 0.6834
+        },
+        {
+          "hex": "#161a30",
+          "coverage": 0.1223
+        },
+        {
+          "hex": "#1c3d62",
+          "coverage": 0.0688
+        },
+        {
+          "hex": "#9b9035",
+          "coverage": 0.0674
+        },
+        {
+          "hex": "#c0b6aa",
+          "coverage": 0.0581
+        }
+      ],
+      "detail": {
+        "energy": 59.2311
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 44 colours beyond its two main tones and soft shading across 54% of it. Drawn in code, this becomes a flat copy."
+        }
+      ],
+      "number": 10,
+      "cropPath": "region-10.png"
+    },
+    {
+      "id": "headline-word-fresh",
+      "kind": "text",
+      "note": "Outlined condensed uppercase word FRESH",
+      "grid": null,
+      "parentId": "headline-line-2",
+      "box": {
+        "x": 0.6061,
+        "y": 0.4414,
+        "w": 0.3423,
+        "h": 0.2565
+      },
+      "px": {
+        "x": 834,
+        "y": 339,
+        "w": 471,
+        "h": 197
+      },
+      "aspect": 2.3909,
+      "palette": [
+        {
+          "hex": "#f7f8eb",
+          "coverage": 0.8274
+        },
+        {
+          "hex": "#1c3a5e",
+          "coverage": 0.1139
+        },
+        {
+          "hex": "#cfe1f6",
+          "coverage": 0.0216
+        },
+        {
+          "hex": "#d9d1c6",
+          "coverage": 0.0197
+        },
+        {
+          "hex": "#718ba6",
+          "coverage": 0.0174
+        }
+      ],
+      "detail": {
+        "energy": 50.3669
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 11,
+      "cropPath": "region-11.png"
+    },
+    {
+      "id": "hero-cup",
+      "kind": "plate",
+      "note": "Tilted studio-lit dark-blue Lyl Laban Salankatiya cup filled with green pistachio cream, whole caramelized Lotus Biscoff biscuit, hazelnut praline topping, and crushed pistachio garnish",
+      "grid": null,
+      "box": {
+        "x": 0.3285,
+        "y": 0.2669,
+        "w": 0.3227,
+        "h": 0.5521
+      },
+      "px": {
+        "x": 452,
+        "y": 205,
+        "w": 444,
+        "h": 424
+      },
+      "aspect": 1.0472,
+      "palette": [
+        {
+          "hex": "#f5f4e7",
+          "coverage": 0.3481
+        },
+        {
+          "hex": "#161930",
+          "coverage": 0.2196
+        },
+        {
+          "hex": "#1663b5",
+          "coverage": 0.1631
+        },
+        {
+          "hex": "#0c4784",
+          "coverage": 0.1434
+        },
+        {
+          "hex": "#b46c24",
+          "coverage": 0.1258
+        }
+      ],
+      "detail": {
+        "energy": 38.6739
+      },
+      "medium": "raster",
+      "clipped": [
+        "bottom"
+      ],
+      "plate": "assets/plates/hero-cup.png",
+      "text": null,
+      "number": 12,
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 137282,
+        "totalPixels": 188256,
+        "remainingPixels": 50974,
+        "excludedFraction": 0.7292304096549379,
+        "fullyExcluded": false,
+        "regions": [
+          {
+            "id": "headline-word-egypts",
+            "kind": "text",
+            "cropPx": {
+              "x": 0,
+              "y": 0,
+              "w": 330,
+              "h": 135
+            },
+            "pixels": 44550
+          },
+          {
+            "id": "headline-word-milk",
+            "kind": "text",
+            "cropPx": {
+              "x": 370,
+              "y": 0,
+              "w": 74,
+              "h": 135
+            },
+            "pixels": 9990
+          },
+          {
+            "id": "headline-word-crafted",
+            "kind": "text",
+            "cropPx": {
+              "x": 0,
+              "y": 134,
+              "w": 360,
+              "h": 197
+            },
+            "pixels": 70920
+          },
+          {
+            "id": "headline-word-fresh",
+            "kind": "text",
+            "cropPx": {
+              "x": 382,
+              "y": 134,
+              "w": 62,
+              "h": 197
+            },
+            "pixels": 12214
+          }
+        ],
+        "ignoredContainers": [
+          "headline-line-1",
+          "headline-line-2",
+          "horizon-band"
+        ]
+      },
+      "cropPath": "region-12.png",
+      "referencePath": "reference-12.png"
+    },
+    {
+      "id": "garnish-bottom-left",
+      "kind": "plate",
+      "note": "Soft-focus floating green pistachio kernel accent crossing the horizon left",
+      "grid": null,
+      "box": {
+        "x": 0.1715,
+        "y": 0.6302,
+        "w": 0.0828,
+        "h": 0.1276
+      },
+      "px": {
+        "x": 236,
+        "y": 484,
+        "w": 114,
+        "h": 98
+      },
+      "aspect": 1.1633,
+      "palette": [
+        {
+          "hex": "#f7f7eb",
+          "coverage": 0.4901
+        },
+        {
+          "hex": "#1868b6",
+          "coverage": 0.3459
+        },
+        {
+          "hex": "#1a3c64",
+          "coverage": 0.0711
+        },
+        {
+          "hex": "#988636",
+          "coverage": 0.047
+        },
+        {
+          "hex": "#886545",
+          "coverage": 0.046
+        }
+      ],
+      "detail": {
+        "energy": 9.5976
+      },
+      "medium": "raster",
+      "clipped": [
+        "left",
+        "right",
+        "bottom"
+      ],
+      "plate": "assets/plates/garnish-bottom-left.png",
+      "text": null,
+      "number": 13,
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 5928,
+        "totalPixels": 11172,
+        "remainingPixels": 5244,
+        "excludedFraction": 0.5306122448979592,
+        "fullyExcluded": false,
+        "regions": [
+          {
+            "id": "headline-word-crafted",
+            "kind": "text",
+            "cropPx": {
+              "x": 0,
+              "y": 0,
+              "w": 114,
+              "h": 52
+            },
+            "pixels": 5928
+          }
+        ],
+        "ignoredContainers": [
+          "headline-line-2",
+          "horizon-band"
+        ]
+      },
+      "cropPath": "region-13.png",
+      "referencePath": "reference-13.png"
+    },
+    {
+      "id": "garnish-bottom-right",
+      "kind": "plate",
+      "note": "Soft-focus floating green pistachio kernel accent crossing the horizon right",
+      "grid": null,
+      "box": {
+        "x": 0.7093,
+        "y": 0.6146,
+        "w": 0.1105,
+        "h": 0.1406
+      },
+      "px": {
+        "x": 976,
+        "y": 472,
+        "w": 152,
+        "h": 108
+      },
+      "aspect": 1.4074,
+      "palette": [
+        {
+          "hex": "#f7f6e9",
+          "coverage": 0.489
+        },
+        {
+          "hex": "#1967b3",
+          "coverage": 0.2434
+        },
+        {
+          "hex": "#8f862c",
+          "coverage": 0.1013
+        },
+        {
+          "hex": "#beb551",
+          "coverage": 0.0998
+        },
+        {
+          "hex": "#8d723e",
+          "coverage": 0.0665
+        }
+      ],
+      "detail": {
+        "energy": 10.782
+      },
+      "medium": "raster",
+      "clipped": [
+        "left",
+        "right",
+        "bottom"
+      ],
+      "plate": "assets/plates/garnish-bottom-right.png",
+      "text": null,
+      "number": 14,
+      "reference": {
+        "policy": "plate-reference-v2",
+        "excludedPixels": 9728,
+        "totalPixels": 16416,
+        "remainingPixels": 6688,
+        "excludedFraction": 0.5925925925925926,
+        "fullyExcluded": false,
+        "regions": [
+          {
+            "id": "headline-word-fresh",
+            "kind": "text",
+            "cropPx": {
+              "x": 0,
+              "y": 0,
+              "w": 152,
+              "h": 64
+            },
+            "pixels": 9728
+          }
+        ],
+        "ignoredContainers": [
+          "headline-line-2",
+          "horizon-band"
+        ]
+      },
+      "cropPath": "region-14.png",
+      "referencePath": "reference-14.png"
+    },
+    {
+      "id": "horizon-band",
+      "kind": "chrome",
+      "note": "Solid Royal Splash Blue lower floor band holding FSSAI badge, active flavor pill, cycle dots, CTA button, and peeking story card crown",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0.6992,
+        "w": 1,
+        "h": 0.3008
+      },
+      "px": {
+        "x": 0,
+        "y": 537,
+        "w": 1376,
+        "h": 231
+      },
+      "aspect": 5.9567,
+      "palette": [
+        {
+          "hex": "#1866b7",
+          "coverage": 0.7696
+        },
+        {
+          "hex": "#f5f7eb",
+          "coverage": 0.1009
+        },
+        {
+          "hex": "#351c15",
+          "coverage": 0.0602
+        },
+        {
+          "hex": "#13518b",
+          "coverage": 0.0399
+        },
+        {
+          "hex": "#0f132a",
+          "coverage": 0.0294
+        }
+      ],
+      "detail": {
+        "energy": 27.1461
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "flags": [
+        {
+          "id": "painted-pixels",
+          "message": "Looks painted: 38 colours beyond its two main tones and soft shading across 52% of it. Drawn in code, this becomes a flat copy."
+        }
+      ],
+      "number": 15,
+      "cropPath": "region-15.png"
+    },
+    {
+      "id": "fssai-badge",
+      "kind": "control",
+      "note": "Indian FSSAI green vegetarian square-dot symbol next to 100% VEG · FRESH DAILY label",
+      "grid": null,
+      "parentId": "horizon-band",
+      "box": {
+        "x": 0.0349,
+        "y": 0.8268,
+        "w": 0.2267,
+        "h": 0.0716
+      },
+      "px": {
+        "x": 48,
+        "y": 635,
+        "w": 312,
+        "h": 55
+      },
+      "aspect": 5.6727,
+      "palette": [
+        {
+          "hex": "#1864b4",
+          "coverage": 0.7253
+        },
+        {
+          "hex": "#e5f8f3",
+          "coverage": 0.1401
+        },
+        {
+          "hex": "#275b88",
+          "coverage": 0.0785
+        },
+        {
+          "hex": "#608fb1",
+          "coverage": 0.0308
+        },
+        {
+          "hex": "#b7dcf4",
+          "coverage": 0.0252
+        }
+      ],
+      "detail": {
+        "energy": 48.5999
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 16,
+      "cropPath": "region-16.png"
+    },
+    {
+      "id": "flavor-chip",
+      "kind": "control",
+      "note": "Milk Cream pill displaying active dessert SALANKATIYA · PISTACHIO LOTUS · ₹399",
+      "grid": null,
+      "parentId": "horizon-band",
+      "box": {
+        "x": 0.3481,
+        "y": 0.8294,
+        "w": 0.3038,
+        "h": 0.0664
+      },
+      "px": {
+        "x": 479,
+        "y": 637,
+        "w": 418,
+        "h": 51
+      },
+      "aspect": 8.1961,
+      "palette": [
+        {
+          "hex": "#f5f8eb",
+          "coverage": 0.7765
+        },
+        {
+          "hex": "#2a180c",
+          "coverage": 0.1088
+        },
+        {
+          "hex": "#184989",
+          "coverage": 0.0523
+        },
+        {
+          "hex": "#1865b1",
+          "coverage": 0.0319
+        },
+        {
+          "hex": "#cfc3b8",
+          "coverage": 0.0305
+        }
+      ],
+      "detail": {
+        "energy": 77.4927
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 17,
+      "cropPath": "region-17.png"
+    },
+    {
+      "id": "cycle-dots",
+      "kind": "control",
+      "note": "Four horizontal circular cycle indicator dots (first active)",
+      "grid": null,
+      "parentId": "horizon-band",
+      "box": {
+        "x": 0.6904,
+        "y": 0.8438,
+        "w": 0.0669,
+        "h": 0.0365
+      },
+      "px": {
+        "x": 950,
+        "y": 648,
+        "w": 92,
+        "h": 28
+      },
+      "aspect": 3.2857,
+      "palette": [
+        {
+          "hex": "#1864b5",
+          "coverage": 0.8447
+        },
+        {
+          "hex": "#71a2d0",
+          "coverage": 0.0939
+        },
+        {
+          "hex": "#ecf8f6",
+          "coverage": 0.0291
+        },
+        {
+          "hex": "#255888",
+          "coverage": 0.0162
+        },
+        {
+          "hex": "#457ebe",
+          "coverage": 0.0162
+        }
+      ],
+      "detail": {
+        "energy": 5.4365
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 18,
+      "cropPath": "region-18.png"
+    },
+    {
+      "id": "cta-explore",
+      "kind": "control",
+      "note": "Milk Cream pill button reading EXPLORE MENU with arrow in Deep Cocoa",
+      "grid": null,
+      "parentId": "horizon-band",
+      "box": {
+        "x": 0.7951,
+        "y": 0.8268,
+        "w": 0.1693,
+        "h": 0.0716
+      },
+      "px": {
+        "x": 1094,
+        "y": 635,
+        "w": 233,
+        "h": 55
+      },
+      "aspect": 4.2364,
+      "palette": [
+        {
+          "hex": "#f7f7ea",
+          "coverage": 0.6456
+        },
+        {
+          "hex": "#1863ae",
+          "coverage": 0.1662
+        },
+        {
+          "hex": "#a1c7e7",
+          "coverage": 0.0912
+        },
+        {
+          "hex": "#2f1f12",
+          "coverage": 0.0676
+        },
+        {
+          "hex": "#615348",
+          "coverage": 0.0294
+        }
+      ],
+      "detail": {
+        "energy": 46.2091
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 19,
+      "cropPath": "region-19.png"
+    },
+    {
+      "id": "story-card-peek",
+      "kind": "chrome",
+      "note": "Rounded-top Deep Cocoa card crown peeking from bottom viewport margin",
+      "grid": null,
+      "container": true,
+      "parentId": "horizon-band",
+      "box": {
+        "x": 0.3372,
+        "y": 0.9297,
+        "w": 0.3256,
+        "h": 0.0703
+      },
+      "px": {
+        "x": 464,
+        "y": 714,
+        "w": 448,
+        "h": 54
+      },
+      "aspect": 8.2963,
+      "palette": [
+        {
+          "hex": "#371d16",
+          "coverage": 0.6577
+        },
+        {
+          "hex": "#f7f5e9",
+          "coverage": 0.1348
+        },
+        {
+          "hex": "#1e60a9",
+          "coverage": 0.1166
+        },
+        {
+          "hex": "#29211e",
+          "coverage": 0.0645
+        },
+        {
+          "hex": "#5d4f44",
+          "coverage": 0.0264
+        }
+      ],
+      "detail": {
+        "energy": 60.1899
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 20,
+      "cropPath": "region-20.png"
+    },
+    {
+      "id": "story-card-title",
+      "kind": "text",
+      "note": "Uppercase Milk Cream display title reading REAL KASHTA CRAFT on the peeking story card",
+      "grid": null,
+      "parentId": "story-card-peek",
+      "box": {
+        "x": 0.3852,
+        "y": 0.9531,
+        "w": 0.2311,
+        "h": 0.0469
+      },
+      "px": {
+        "x": 530,
+        "y": 732,
+        "w": 318,
+        "h": 36
+      },
+      "aspect": 8.8333,
+      "palette": [
+        {
+          "hex": "#351c14",
+          "coverage": 0.6019
+        },
+        {
+          "hex": "#f7f5e9",
+          "coverage": 0.2796
+        },
+        {
+          "hex": "#5e4e44",
+          "coverage": 0.0572
+        },
+        {
+          "hex": "#978a80",
+          "coverage": 0.0306
+        },
+        {
+          "hex": "#190909",
+          "coverage": 0.0306
+        }
+      ],
+      "detail": {
+        "energy": 92.0191
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "number": 21,
+      "cropPath": "region-21.png"
+    }
+  ],
+  "issues": [
+    {
+      "severity": "warning",
+      "code": "foreground-mask",
+      "regionId": "hero-cup",
+      "message": "headline-word-egypts, headline-word-milk, headline-word-crafted, headline-word-fresh exclude 72.9% of this reference. Check that the excluded pixels contain foreground, not artwork between separate text elements. Split overly broad foreground bounds; review grouping must not change geometry."
+    },
+    {
+      "severity": "warning",
+      "code": "foreground-mask",
+      "regionId": "garnish-bottom-left",
+      "message": "headline-word-crafted exclude 53.1% of this reference. Check that the excluded pixels contain foreground, not artwork between separate text elements. Split overly broad foreground bounds; review grouping must not change geometry."
+    },
+    {
+      "severity": "warning",
+      "code": "foreground-mask",
+      "regionId": "garnish-bottom-right",
+      "message": "headline-word-fresh exclude 59.3% of this reference. Check that the excluded pixels contain foreground, not artwork between separate text elements. Split overly broad foreground bounds; review grouping must not change geometry."
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region headline-line-1: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region headline-line-2: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region hero-cup: the artwork runs off the box on the bottom (its ink reaches the edge over 35% of that side). Widen the region so the box holds the whole shape with a margin; a plate placed with object-fit: cover on this box would be cut there."
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region garnish-bottom-left: the artwork runs off the box on the left and right and bottom (its ink reaches the edge over 35% of that side). Widen the region so the box holds the whole shape with a margin; a plate placed with object-fit: cover on this box would be cut there."
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region garnish-bottom-right: the artwork runs off the box on the left and right and bottom (its ink reaches the edge over 35% of that side). Widen the region so the box holds the whole shape with a margin; a plate placed with object-fit: cover on this box would be cut there."
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region horizon-band: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+    },
+    {
+      "severity": "warning",
+      "code": "measurement-warning",
+      "regionId": null,
+      "message": "region story-card-peek: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)"
+    },
+    {
+      "severity": "warning",
+      "code": "uncovered-ink",
+      "regionId": null,
+      "message": "15 grid cells have detail outside named regions. This is a coverage heuristic, not proof of missing components."
+    }
+  ],
+  "overlaps": [
+    {
+      "a": "headline-line-1",
+      "b": "headline-word-egypts",
+      "pixels": 133744.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-1",
+      "b": "headline-word-milk",
+      "pixels": 89024.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-1",
+      "b": "headline-line-2",
+      "pixels": 4456.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-1",
+      "b": "headline-word-crafted",
+      "pixels": 2028.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-1",
+      "b": "headline-word-fresh",
+      "pixels": 1248.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-1",
+      "b": "hero-cup",
+      "pixels": 60828.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-word-egypts",
+      "b": "headline-line-2",
+      "pixels": 1286.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-word-egypts",
+      "b": "headline-word-crafted",
+      "pixels": 643.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-egypts",
+      "b": "hero-cup",
+      "pixels": 44550.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-milk",
+      "b": "headline-line-2",
+      "pixels": 856.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-word-milk",
+      "b": "headline-word-fresh",
+      "pixels": 416.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-milk",
+      "b": "hero-cup",
+      "pixels": 9990.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-line-2",
+      "b": "headline-word-crafted",
+      "pixels": 144598.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-2",
+      "b": "headline-word-fresh",
+      "pixels": 92787.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-2",
+      "b": "hero-cup",
+      "pixels": 88356.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-2",
+      "b": "garnish-bottom-left",
+      "pixels": 6042.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-line-2",
+      "b": "garnish-bottom-right",
+      "pixels": 9880.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "headline-word-crafted",
+      "b": "hero-cup",
+      "pixels": 70920.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-crafted",
+      "b": "garnish-bottom-left",
+      "pixels": 5928.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-fresh",
+      "b": "hero-cup",
+      "pixels": 12214.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "headline-word-fresh",
+      "b": "garnish-bottom-right",
+      "pixels": 9728.0,
+      "relationship": "overlapping elements"
+    },
+    {
+      "a": "hero-cup",
+      "b": "horizon-band",
+      "pixels": 40848.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "garnish-bottom-left",
+      "b": "horizon-band",
+      "pixels": 5130.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "garnish-bottom-right",
+      "b": "horizon-band",
+      "pixels": 6536.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "fssai-badge",
+      "pixels": 17160.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "flavor-chip",
+      "pixels": 21318.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "cycle-dots",
+      "pixels": 2576.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "cta-explore",
+      "pixels": 12815.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "story-card-peek",
+      "pixels": 24192.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "horizon-band",
+      "b": "story-card-title",
+      "pixels": 11448.0,
+      "relationship": "container extent"
+    },
+    {
+      "a": "story-card-peek",
+      "b": "story-card-title",
+      "pixels": 11448.0,
+      "relationship": "container extent"
+    }
+  ],
+  "reviewGroups": {
+    "nav-link": [
+      "nav-desserts",
+      "nav-juices",
+      "nav-about"
+    ]
+  },
+  "uncoveredInkCells": [
+    "B0",
+    "D0",
+    "E0",
+    "F0",
+    "G0",
+    "B1",
+    "C1",
+    "D1",
+    "E1",
+    "G1",
+    "H1",
+    "I1",
+    "A4",
+    "A5",
+    "A6"
+  ],
+  "comparisonSheets": [
+    {
+      "path": "comparison-1.png",
+      "regionIds": [
+        "hero-cup",
+        "garnish-bottom-right",
+        "garnish-bottom-left"
+      ]
+    }
+  ]
+}

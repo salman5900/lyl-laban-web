@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "./styles/fonts.css";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-cream: #F7F8E9;
+  --color-cream-warm: #F5F2E6;
+  --color-royal: #1866B7;
+  --color-royal-deep: #0E4785;
+  --color-cocoa: #351C14;
+  --color-cocoa-muted: #5F4336;
+  --color-espresso: #26130D;
+  --color-fssai: #15803D;
+}
+
+:root {
+  color-scheme: light;
+  --lyl-cream: #F7F8E9;
+  --lyl-cream-warm: #F5F2E6;
+  --lyl-royal: #1866B7;
+  --lyl-royal-deep: #0E4785;
+  --lyl-cocoa: #351C14;
+  --lyl-cocoa-muted: #5F4336;
+  --lyl-fssai: #15803D;
+}
+
+html {
+  background-color: var(--lyl-cream);
+  color: var(--lyl-cocoa);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  caret-color: var(--lyl-royal);
+}
+
+::selection {
+  background-color: var(--lyl-royal);
+  color: var(--lyl-cream);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--lyl-cream-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--lyl-cocoa) 35%, transparent);
+  border: 2px solid var(--lyl-cream-warm);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lyl-royal);
+}
+
+a {
+  text-underline-offset: 6px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lyl-royal);
+  outline-offset: 3px;
+}
+
+.font-display-anton {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0.01em;
+}
+
+.hero-stroke-blue {
+  color: transparent;
+  -webkit-text-stroke: 2.8px var(--lyl-royal-deep);
+  paint-order: stroke fill;
+}
+
+.hero-stroke-cream {
+  color: transparent;
+  -webkit-text-stroke: 2.6px var(--lyl-cream);
+  paint-order: stroke fill;
+}
+
+.hero-stroke-cocoa {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--lyl-cocoa);
+  paint-order: stroke fill;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Milk-drop pointer (fine pointers only; CustomCursor adds .lyl-cursor to <html>) */
+@media (hover: hover) and (pointer: fine) {
+  html.lyl-cursor,
+  html.lyl-cursor * {
+    cursor: none;
+  }
+  html.lyl-cursor input,
+  html.lyl-cursor textarea,
+  html.lyl-cursor [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+.lyl-cursor-drop {
+  /* sharp top-left corner is the hotspot, like an arrow tip */
+  border-radius: 0 50% 50% 50%;
+  background: var(--lyl-royal);
+  border: 2px solid var(--lyl-cream);
+  box-shadow: 0 3px 8px rgba(14, 71, 133, 0.35);
+  transition: opacity 160ms ease-out;
+}
+
+.lyl-cursor-ring {
+  border: 1.5px solid rgba(24, 102, 183, 0.7);
+  background: rgba(247, 248, 233, 0.1);
+  transition:
+    opacity 160ms ease-out,
+    background-color 220ms ease-out,
+    border-color 220ms ease-out;
+}
+
+.lyl-cursor-ring[data-hover="true"] {
+  background: rgba(24, 102, 183, 0.16);
+  border-color: rgba(24, 102, 183, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

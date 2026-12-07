@@ -1,0 +1,152 @@
+{
+  "draft": false,
+  "allowUncovered": true,
+  "regions": [
+    {
+      "id": "brand-logo",
+      "kind": "plate",
+      "pixelBox": { "x": 45, "y": 12, "w": 144, "h": 106 },
+      "note": "Lyl Laban blue-in-white-cloud splash logo with blue droplets"
+    },
+    {
+      "id": "nav-desserts",
+      "kind": "control",
+      "reviewGroup": "nav-link",
+      "pixelBox": { "x": 476, "y": 42, "w": 125, "h": 34 },
+      "note": "Uppercase navigation link DESSERTS in Deep Cocoa"
+    },
+    {
+      "id": "nav-juices",
+      "kind": "control",
+      "reviewGroup": "nav-link",
+      "pixelBox": { "x": 661, "y": 42, "w": 92, "h": 34 },
+      "note": "Uppercase navigation link JUICES in Deep Cocoa"
+    },
+    {
+      "id": "nav-about",
+      "kind": "control",
+      "reviewGroup": "nav-link",
+      "pixelBox": { "x": 811, "y": 42, "w": 91, "h": 34 },
+      "note": "Uppercase navigation link ABOUT in Deep Cocoa"
+    },
+    {
+      "id": "nav-contact",
+      "kind": "control",
+      "pixelBox": { "x": 1158, "y": 26, "w": 174, "h": 66 },
+      "note": "Outlined Royal Splash Blue pill button reading CONTACT"
+    },
+    {
+      "id": "headline-line-1",
+      "kind": "text",
+      "container": true,
+      "pixelBox": { "x": 136, "y": 130, "w": 1114, "h": 212 },
+      "note": "Monumental uppercase condensed display row reading EGYPT'S MILK in deep Royal Splash Blue"
+    },
+    {
+      "id": "headline-word-egypts",
+      "kind": "text",
+      "parentId": "headline-line-1",
+      "pixelBox": { "x": 139, "y": 132, "w": 643, "h": 208 },
+      "note": "Solid deep Royal Splash Blue condensed uppercase word EGYPT'S behind the cup upper rim"
+    },
+    {
+      "id": "headline-word-milk",
+      "kind": "text",
+      "parentId": "headline-line-1",
+      "pixelBox": { "x": 822, "y": 132, "w": 428, "h": 208 },
+      "note": "Solid deep Royal Splash Blue condensed uppercase word MILK"
+    },
+    {
+      "id": "headline-line-2",
+      "kind": "text",
+      "container": true,
+      "pixelBox": { "x": 74, "y": 338, "w": 1234, "h": 199 },
+      "note": "Monumental uppercase condensed outlined display row reading CRAFTED FRESH"
+    },
+    {
+      "id": "headline-word-crafted",
+      "kind": "text",
+      "parentId": "headline-line-2",
+      "pixelBox": { "x": 78, "y": 339, "w": 734, "h": 197 },
+      "note": "Outlined condensed uppercase word CRAFTED crossing over the front of the cup"
+    },
+    {
+      "id": "headline-word-fresh",
+      "kind": "text",
+      "parentId": "headline-line-2",
+      "pixelBox": { "x": 834, "y": 339, "w": 471, "h": 197 },
+      "note": "Outlined condensed uppercase word FRESH"
+    },
+    {
+      "id": "hero-cup",
+      "kind": "plate",
+      "bleed": true,
+      "pixelBox": { "x": 452, "y": 205, "w": 444, "h": 424 },
+      "note": "Tilted studio-lit dark-blue Lyl Laban Salankatiya cup filled with green pistachio cream, whole caramelized Lotus Biscoff biscuit, hazelnut praline topping, and crushed pistachio garnish"
+    },
+    {
+      "id": "garnish-bottom-left",
+      "kind": "plate",
+      "bleed": true,
+      "pixelBox": { "x": 236, "y": 484, "w": 114, "h": 98 },
+      "note": "Soft-focus floating green pistachio kernel accent crossing the horizon left"
+    },
+    {
+      "id": "garnish-bottom-right",
+      "kind": "plate",
+      "bleed": true,
+      "pixelBox": { "x": 976, "y": 472, "w": 152, "h": 108 },
+      "note": "Soft-focus floating green pistachio kernel accent crossing the horizon right"
+    },
+    {
+      "id": "horizon-band",
+      "kind": "chrome",
+      "container": true,
+      "pixelBox": { "x": 0, "y": 537, "w": 1376, "h": 231 },
+      "note": "Solid Royal Splash Blue lower floor band holding FSSAI badge, active flavor pill, cycle dots, CTA button, and peeking story card crown"
+    },
+    {
+      "id": "fssai-badge",
+      "kind": "control",
+      "parentId": "horizon-band",
+      "pixelBox": { "x": 48, "y": 635, "w": 312, "h": 55 },
+      "note": "Indian FSSAI green vegetarian square-dot symbol next to 100% VEG · FRESH DAILY label"
+    },
+    {
+      "id": "flavor-chip",
+      "kind": "control",
+      "parentId": "horizon-band",
+      "pixelBox": { "x": 479, "y": 637, "w": 418, "h": 51 },
+      "note": "Milk Cream pill displaying active dessert SALANKATIYA · PISTACHIO LOTUS · ₹399"
+    },
+    {
+      "id": "cycle-dots",
+      "kind": "control",
+      "parentId": "horizon-band",
+      "pixelBox": { "x": 950, "y": 648, "w": 92, "h": 28 },
+      "note": "Four horizontal circular cycle indicator dots (first active)"
+    },
+    {
+      "id": "cta-explore",
+      "kind": "control",
+      "parentId": "horizon-band",
+      "pixelBox": { "x": 1094, "y": 635, "w": 233, "h": 55 },
+      "note": "Milk Cream pill button reading EXPLORE MENU with arrow in Deep Cocoa"
+    },
+    {
+      "id": "story-card-peek",
+      "kind": "chrome",
+      "container": true,
+      "parentId": "horizon-band",
+      "pixelBox": { "x": 464, "y": 714, "w": 448, "h": 54 },
+      "note": "Rounded-top Deep Cocoa card crown peeking from bottom viewport margin"
+    },
+    {
+      "id": "story-card-title",
+      "kind": "text",
+      "parentId": "story-card-peek",
+      "pixelBox": { "x": 530, "y": 732, "w": 318, "h": 36 },
+      "note": "Uppercase Milk Cream display title reading REAL KASHTA CRAFT on the peeking story card"
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T08:00:00Z",
+  "title": "Design System: Lyl Laban",
+  "extensions": {
+    "colorMeta": {
+      "milk-cream": {
+        "role": "neutral",
+        "displayName": "Milk Cream",
+        "canonical": "#F7F8E9",
+        "tonalRamp": [
+          "#212218",
+          "#3B3D2C",
+          "#5A5C44",
+          "#7C7F61",
+          "#A2A586",
+          "#C6C9AD",
+          "#E3E5D0",
+          "#F7F8E9"
+        ]
+      },
+      "cream-warm": {
+        "role": "neutral",
+        "displayName": "Warm Cream",
+        "canonical": "#F5F2E6",
+        "tonalRamp": [
+          "#242119",
+          "#403B2E",
+          "#605947",
+          "#837A64",
+          "#A89F88",
+          "#C9C1AD",
+          "#E4DEC9",
+          "#F5F2E6"
+        ]
+      },
+      "royal": {
+        "role": "primary",
+        "displayName": "Royal Splash Blue",
+        "canonical": "#1866B7",
+        "tonalRamp": [
+          "#071E38",
+          "#0D3562",
+          "#134E8E",
+          "#1866B7",
+          "#3A84D0",
+          "#69A4E0",
+          "#A3C8EE",
+          "#DCEBFA"
+        ]
+      },
+      "royal-deep": {
+        "role": "primary",
+        "displayName": "Deep Royal Blue",
+        "canonical": "#0E4785",
+        "tonalRamp": [
+          "#05172C",
+          "#09284C",
+          "#0E4785",
+          "#1860AE",
+          "#387EC9",
+          "#68A1DC",
+          "#A1C5EC",
+          "#DBE9F8"
+        ]
+      },
+      "cocoa": {
+        "role": "neutral",
+        "displayName": "Deep Cocoa",
+        "canonical": "#351C14",
+        "tonalRamp": [
+          "#190D09",
+          "#351C14",
+          "#522F23",
+          "#724637",
+          "#946353",
+          "#B6897A",
+          "#D6B5AA",
+          "#EFE0DA"
+        ]
+      },
+      "cocoa-muted": {
+        "role": "neutral",
+        "displayName": "Muted Cocoa",
+        "canonical": "#5F4336",
+        "tonalRamp": [
+          "#211712",
+          "#3C2A22",
+          "#5F4336",
+          "#7E5E4F",
+          "#9F7D6E",
+          "#BFA295",
+          "#DEC9C0",
+          "#F2E8E3"
+        ]
+      },
+      "espresso": {
+        "role": "neutral",
+        "displayName": "Deep Espresso",
+        "canonical": "#26130D",
+        "tonalRamp": [
+          "#120906",
+          "#26130D",
+          "#42241B",
+          "#623A2E",
+          "#855749",
+          "#A97D6F",
+          "#CEAC9F",
+          "#EBDBD5"
+        ]
+      },
+      "fssai-green": {
+        "role": "secondary",
+        "displayName": "FSSAI Vegetarian Green",
+        "canonical": "#15803D",
+        "tonalRamp": [
+          "#072913",
+          "#0D4A23",
+          "#15803D",
+          "#229E50",
+          "#46BA6F",
+          "#78D196",
+          "#B0E5C1",
+          "#E0F6E7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero split-horizon lockup (EGYPT'S MILK / CRAFTED FRESH) in solid and 2.8px outlined Anton."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sub-page PageSplitBanner titles and home section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Dessert series names, story card titles, and tabular INR prices."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Dish descriptions, Kashta craft stories, and inquiry form inputs (42ch-64ch measure)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Navigation links, pill CTAs, flavor variant chips, and uppercase form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "header-scroll",
+        "value": "0 8px 24px rgba(53,28,20,0.06)",
+        "purpose": "Scrolled translucent Milk Cream header bar."
+      },
+      {
+        "name": "hero-pill",
+        "value": "0 8px 22px rgba(12,28,60,0.22)",
+        "purpose": "Milk Cream flavor chip and Explore Menu pill on the Royal Splash Blue hero floor."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 12px 28px rgba(53,28,20,0.08)",
+        "purpose": "Hover elevation on DessertSeriesCard."
+      },
+      {
+        "name": "card-highlighted",
+        "value": "0 14px 34px rgba(24,102,183,0.16)",
+        "purpose": "Active or deep-linked DessertSeriesCard with Royal Splash Blue border."
+      },
+      {
+        "name": "juices-panel",
+        "value": "0 20px 48px rgba(14,71,133,0.22)",
+        "purpose": "Royal Splash Blue Juices preview card in FeaturedMenuPreview."
+      },
+      {
+        "name": "story-stack",
+        "value": "0 24px 60px rgba(12,18,32,0.28)",
+        "purpose": "Scroll-pinned cards in StickyStoryStack."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-hero",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "3-beat hero entrance (0.45s-0.52s) and 4.1s cutout crossfade."
+      },
+      {
+        "name": "liquid-fill",
+        "value": "transform 300ms ease-out",
+        "purpose": "Bottom-up Royal Splash Blue liquid fill on ContactFillButton hover."
+      },
+      {
+        "name": "spring-tap",
+        "value": "stiffness: 520, damping: 28, scale: 0.96",
+        "purpose": "Tactile spring compression with Deep Cocoa flash on ContactFillButton press."
+      },
+      {
+        "name": "hero-cycle",
+        "value": "4100ms",
+        "purpose": "Pause-on-hover auto-cycle interval across 4 flagship dessert cutouts."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "container-content", "value": "1380px" },
+      { "name": "container-hero", "value": "1440px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Contact Fill Button",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "Outlined Royal Splash Blue pill CTA with bottom-up liquid fill hover and Deep Cocoa press state.",
+      "html": "<button type=\"button\" class=\"ds-btn-contact\"><span>CONTACT</span></button>",
+      "css": ".ds-btn-contact { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 9999px; border: 2.5px solid #0E4785; background: transparent; color: #0E4785; padding: 8px 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; transition: color 200ms ease, border-color 200ms ease, transform 150ms ease; } .ds-btn-contact::before { content: ''; position: absolute; inset: 0; background: #1866B7; transform: scaleY(0); transform-origin: bottom; transition: transform 300ms ease-out; z-index: 0; } .ds-btn-contact span { position: relative; z-index: 1; } .ds-btn-contact:hover { color: #F7F8E9; border-color: #1866B7; } .ds-btn-contact:hover::before { transform: scaleY(1); } .ds-btn-contact:active { transform: scale(0.96); border-color: #351C14; } .ds-btn-contact:active::before { background: #351C14; transform: scaleY(1); } .ds-btn-contact:focus-visible { outline: 2px solid #0E4785; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary WhatsApp Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary Royal Splash Blue pill CTA for direct WhatsApp dessert inquiries, inverting to Deep Cocoa on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7.9 20A9 9 0 1 0 4 16.1L2 22Z\"/></svg><span>Inquire / Order via WhatsApp</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 9999px; background: #1866B7; color: #F7F8E9; padding: 12px 20px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; text-decoration: none; transition: background-color 200ms ease; } .ds-btn-primary:hover { background: #351C14; } .ds-btn-primary:focus-visible { outline: 2px solid #1866B7; outline-offset: 3px; }"
+    },
+    {
+      "name": "Hero Explore Pill",
+      "kind": "button",
+      "refersTo": "button-hero-cta",
+      "description": "Milk Cream pill CTA resting on the Royal Splash Blue hero floor, inverting to Deep Cocoa on hover.",
+      "html": "<a href=\"#\" class=\"ds-btn-hero\"><span>EXPLORE MENU</span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a>",
+      "css": ".ds-btn-hero { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 9999px; background: #F7F8E9; color: #351C14; padding: 12px 24px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: 0.015em; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 22px rgba(12,28,60,0.22); transition: background-color 200ms ease, color 200ms ease, transform 150ms ease; } .ds-btn-hero:hover { background: #351C14; color: #F7F8E9; } .ds-btn-hero:hover svg { transform: translateX(4px); } .ds-btn-hero svg { transition: transform 200ms ease; } .ds-btn-hero:active { transform: scale(0.97); } .ds-btn-hero:focus-visible { outline: 2px solid #F7F8E9; outline-offset: 3px; }"
+    },
+    {
+      "name": "Flavor Variant Chip",
+      "kind": "chip",
+      "refersTo": "chip-variant",
+      "description": "Interactive in-card flavor selector pill switching dish imagery and topping notes.",
+      "html": "<div class=\"ds-chip-group\" role=\"radiogroup\" aria-label=\"Flavor variants\"><button type=\"button\" class=\"ds-chip ds-chip-active\" aria-checked=\"true\">Pistachio Lotus</button><button type=\"button\" class=\"ds-chip\" aria-checked=\"false\">Kinder Nutella</button></div>",
+      "css": ".ds-chip-group { display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { border-radius: 9999px; padding: 6px 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; background: #F7F8E9; color: #351C14; border: 1px solid rgba(53,28,20,0.18); cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; } .ds-chip:hover { border-color: #1866B7; } .ds-chip-active { background: #1866B7; color: #F7F8E9; border-color: #1866B7; } .ds-chip:focus-visible { outline: 2px solid #1866B7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dessert Series Card",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Warm Cream menu container with 4:3 visual frame, Anton title, tabular INR price, flavor chips, and WhatsApp handoff.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-head\"><div><h3 class=\"ds-card-title\">SALANKATIYA</h3><span class=\"ds-card-tag\">4 FLAVORS · KASHTA BOWL</span></div><span class=\"ds-card-price\">₹399</span></div><p class=\"ds-card-copy\">Silky Egyptian Kashta clotted cream layered over toasted kunafa pastry and chilled milk.</p></article>",
+      "css": ".ds-card { border-radius: 28px; border: 1px solid rgba(53,28,20,0.14); background: #F5F2E6; color: #351C14; padding: 24px; transition: box-shadow 200ms ease, border-color 200ms ease; } .ds-card:hover { box-shadow: 0 12px 28px rgba(53,28,20,0.08); } .ds-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; } .ds-card-title { margin: 0; font-family: 'Anton', Impact, sans-serif; font-size: 36px; line-height: 0.9; letter-spacing: 0.01em; text-transform: uppercase; color: #351C14; } .ds-card-tag { display: block; margin-top: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #5F4336; } .ds-card-price { font-family: 'Anton', Impact, sans-serif; font-size: 36px; line-height: 1; color: #0E4785; font-variant-numeric: tabular-nums; } .ds-card-copy { margin: 12px 0 0; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; line-height: 1.6; color: #5F4336; }"
+    },
+    {
+      "name": "Inquiry Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Milk Cream rounded-xl input with Muted Cocoa placeholder and Royal Splash Blue focus ring.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-name\">FULL NAME *</label><input id=\"ds-name\" type=\"text\" class=\"ds-input\" placeholder=\"Aarav Nair\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; } .ds-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #351C14; } .ds-input { width: 100%; border-radius: 12px; border: 1px solid rgba(53,28,20,0.22); background: #F7F8E9; padding: 12px 16px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; color: #351C14; } .ds-input::placeholder { color: #5F4336; } .ds-input:focus-visible { outline: 2px solid #1866B7; outline-offset: 2px; }"
+    },
+    {
+      "name": "Site Navigation Bar",
+      "kind": "nav",
+      "refersTo": "button-contact",
+      "description": "Centered uppercase navigation links with sliding Royal Splash Blue underline and right-aligned Contact pill.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Primary\"><a href=\"#\" class=\"ds-nav-link ds-nav-active\">DESSERTS</a><a href=\"#\" class=\"ds-nav-link\">JUICES</a><a href=\"#\" class=\"ds-nav-link\">ABOUT</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 48px; padding: 12px 24px; background: rgba(247,248,233,0.94); border-bottom: 1px solid rgba(53,28,20,0.14); } .ds-nav-link { position: relative; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; text-decoration: none; color: #311C10; transition: color 200ms ease; } .ds-nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2.5px; background: #1866B7; transform: scaleX(0); transform-origin: left; transition: transform 250ms ease-out; } .ds-nav-link:hover, .ds-nav-active { color: #1866B7; } .ds-nav-link:hover::after, .ds-nav-active::after { transform: scaleX(1); } .ds-nav-link:focus-visible { outline: 2px solid #1866B7; outline-offset: 4px; }"
+    },
+    {
+      "name": "FSSAI 100% Veg Mark",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Authentic Indian FSSAI green vegetarian square-and-circle mark paired with uppercase verification copy.",
+      "html": "<span class=\"ds-fssai-badge\"><span class=\"ds-fssai-mark\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\"><rect x=\"1.5\" y=\"1.5\" width=\"21\" height=\"21\" rx=\"1.5\" stroke=\"#15803D\" stroke-width=\"2.2\" fill=\"#FAF7F0\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\" fill=\"#15803D\"/></svg></span><span>100% VEG · FRESH DAILY</span></span>",
+      "css": ".ds-fssai-badge { display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px; background: #1866B7; color: #F7F8E9; padding: 6px 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; } .ds-fssai-mark { display: inline-flex; align-items: center; justify-content: center; background: #FAF7F0; padding: 2px; border-radius: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Royal Splash Split Horizon",
+    "overview": "Lyl Laban's visual system translates Egyptian Kashta (fresh clotted-milk cream) and Cairo dessert craft into a crisp, high-contrast split-horizon world. An airy Milk Cream upper canvas meets a saturated Royal Splash Blue lower floor, anchored by Deep Cocoa and Espresso grounds for storytelling and footer bands. Photography is treated as physical product proof: tilted dessert cutouts break directly across the cream-to-blue horizon, interlocked between solid and outlined Anton display typography.\n\nRather than generic food-delivery grids or mascot-heavy packaging, the system pairs compressed uppercase display headlines with clean, geometric Plus Jakarta Sans UI controls. Every interactive surface resolves into direct Inquiry Handoff—flavor variant chips, WhatsApp order links, and validated catering forms—keeping the interface tactile, fast, and free of checkout clutter.",
+    "keyCharacteristics": [
+      "High-contrast split-horizon ground: Milk Cream (#F7F8E9) meeting solid Royal Splash Blue (#1866B7) at a sharp horizontal seam.",
+      "Three-layer Z-index hero depth (z-10 solid/outlined Anton display type, z-20 tilted dessert cutout with bokeh pistachio garnishes, z-30 interactive floor anchors).",
+      "Four-surface narrative pacing in the scroll-pinned Sticky Story Stack (cocoa, royal, cream, espresso).",
+      "Authentic Indian FSSAI green vegetarian mark (#15803D) paired with tabular INR (₹) pricing across every dessert and preview juice card."
+    ],
+    "rules": [
+      {
+        "name": "The Split-Horizon Ground Rule",
+        "body": "Never muddy the cream-to-blue boundary with gradients. Milk Cream (#F7F8E9) and Royal Splash Blue (#1866B7) meet along a crisp horizontal edge so tilted dessert cutouts and outlined display type read with poster clarity.",
+        "section": "colors"
+      },
+      {
+        "name": "The Vegetarian Green Reserve Rule",
+        "body": "FSSAI Green (#15803D) appears only on the vegetarian symbol and vegetarian kitchen verification badges; never use it as a generic button or decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Anton Tight-Stack Rule",
+        "body": "All Anton display text uses .font-display-anton (text-transform: uppercase, line-height: 0.88, letter-spacing: 0.01em). Never use Anton for body paragraphs or multi-line ingredient descriptions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rupee Rule",
+        "body": "Every INR price (₹299–₹410), phone number, and store hour string applies font-variant-numeric: tabular-nums so numbers align cleanly across switching variants.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tonal-First Separation Rule",
+        "body": "On cream backgrounds, group cards with #F5F2E6 fill and 1px #351C14 (14–15% opacity) borders rather than resting drop shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the Anton display font strictly uppercase with tight 0.88 line-height and 0.01em tracking.",
+      "Do pair every menu item and price (₹) with the FssaiVegMark (#15803D) and tabular-nums alignment.",
+      "Do honor prefers-reduced-motion: reduce by disabling hero auto-cycling, continuous levitation, and sticky-stack scaling.",
+      "Do resolve every inquiry and order CTA into a direct WhatsApp (buildWhatsAppUrl) or mailto: handoff without adding cart or checkout stubs."
+    ],
+    "donts": [
+      "Don't blend the Milk Cream (#F7F8E9) and Royal Splash Blue (#1866B7) hero split with a soft gradient; keep the horizon line crisp.",
+      "Don't introduce the 3D turbaned poster mascot, invented ratings, or unverified branch addresses outside src/data/brand.ts.",
+      "Don't use #15803D (FSSAI Green) for primary buttons, links, or decorative borders.",
+      "Don't place un-pill-shaped rectangular buttons on primary CTAs; reserve 12px radius for form inputs and 20px–36px for media and card containers."
+    ]
+  }
+}
