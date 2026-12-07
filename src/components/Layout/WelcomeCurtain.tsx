@@ -67,13 +67,13 @@ export function WelcomeCurtain() {
             onEnded={handleEnded}
             onError={dismiss}
             style={{ mixBlendMode: 'multiply' }}
-            className="block w-[min(92vw,880px)] max-h-[78svh] object-contain"
+            className="block w-[min(68vw,340px)] sm:w-[min(52vw,420px)] max-h-[42svh] object-contain"
           >
             <source src="/assets/welcome/lyl-laban-welcome.webm" type="video/webm" />
             <source src="/assets/welcome/lyl-laban-welcome.mp4" type="video/mp4" />
           </video>
 
-          <span className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold tracking-[0.14em] uppercase text-[#5F4336]">
+          <span className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-[0.14em] uppercase text-[#5F4336]">
             Tap or press Esc to skip
           </span>
         </motion.div>
