@@ -35,13 +35,13 @@ export function SiteFooter() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/desserts"
-              className="inline-flex items-center gap-2 rounded-full bg-[#F7F8E9] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] transition-colors duration-200 hover:bg-[#1866B7] hover:text-[#F7F8E9]"
+              className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full bg-[#F7F8E9] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14]"
             >
               <span>BROWSE DESSERTS</span>
             </Link>
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[#F7F8E9]/35 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] transition-colors duration-200 hover:bg-[#F7F8E9] hover:text-[#351C14]"
+              className="btn-liquid [--btn-liquid-bg:#F7F8E9] [--btn-liquid-ink:#351C14] inline-flex items-center gap-2 rounded-full border border-[#F7F8E9]/35 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] hover:border-[#F7F8E9]"
             >
               <span>CONTACT &amp; CATERING</span>
             </Link>

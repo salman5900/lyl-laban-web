@@ -179,7 +179,7 @@ export function ContactPage() {
                     href={whatsappHandoffUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] transition-colors duration-200 hover:bg-[#351C14]"
+                    className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9]"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>Open in WhatsApp</span>
@@ -188,7 +188,7 @@ export function ContactPage() {
 
                   <a
                     href={emailHandoffUrl}
-                    className="inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 bg-[#F7F8E9] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] transition-colors duration-200 hover:bg-[#351C14] hover:text-[#F7F8E9]"
+                    className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 bg-[#F7F8E9] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] hover:border-[#351C14]"
                   >
                     <Mail className="h-4 w-4" />
                     <span>Send via Email</span>
@@ -227,10 +227,10 @@ export function ContactPage() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setValues((prev) => ({ ...prev, inquiryType: type }))}
-                          className={`rounded-full px-4 py-2 text-xs sm:text-[13px] font-bold transition-colors duration-150 cursor-pointer ${
+                          className={`rounded-full px-4 py-2 text-xs sm:text-[13px] font-bold cursor-pointer ${
                             active
                               ? 'bg-[#1866B7] text-[#F7F8E9]'
-                              : 'bg-[#F7F8E9] text-[#351C14] border border-[#351C14]/18 hover:border-[#1866B7]'
+                              : 'btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] bg-[#F7F8E9] text-[#351C14] border border-[#351C14]/18 hover:border-[#1866B7]'
                           }`}
                         >
                           {type}
@@ -342,7 +342,7 @@ export function ContactPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#351C14] px-8 py-3.5 text-xs sm:text-sm font-bold tracking-[0.05em] uppercase text-[#F7F8E9] transition-colors duration-200 hover:bg-[#1866B7] cursor-pointer"
+                  className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#351C14] px-8 py-3.5 text-xs sm:text-sm font-bold tracking-[0.05em] uppercase text-[#F7F8E9] cursor-pointer"
                 >
                   <span>Prepare Direct Handoff</span>
                   <ArrowUpRight className="h-4 w-4" />

@@ -20,14 +20,14 @@ export function NotFoundPage() {
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] transition-colors hover:bg-[#351C14]"
+            className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9]"
           >
             <span>BACK TO HOME</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/desserts"
-            className="inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] transition-colors hover:bg-[#351C14] hover:text-[#F7F8E9]"
+            className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] hover:border-[#351C14]"
           >
             <span>BROWSE DESSERTS</span>
           </Link>

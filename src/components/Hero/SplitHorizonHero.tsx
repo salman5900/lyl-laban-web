@@ -202,7 +202,7 @@ export function SplitHorizonHero() {
           >
             <Link
               to={`/desserts?series=${activeItem.seriesSlug}`}
-              className="flex h-full w-full items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-4 text-[14px] lg:text-[16px] font-bold tracking-[-0.01em] uppercase text-[#2A180C] shadow-[0_8px_22px_rgba(12,28,60,0.2)] transition-transform duration-200 hover:-translate-y-0.5 tabular-nums whitespace-nowrap overflow-hidden"
+              className="btn-liquid [--btn-liquid-bg:#0E4785] [--btn-liquid-ink:#F7F8E9] flex h-full w-full items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-4 text-[14px] lg:text-[16px] font-bold tracking-[-0.01em] uppercase text-[#2A180C] shadow-[0_8px_22px_rgba(12,28,60,0.2)] tabular-nums whitespace-nowrap"
             >
               <span>{activeItem.seriesName}</span>
               <span aria-hidden="true">·</span>
@@ -250,7 +250,7 @@ export function SplitHorizonHero() {
             <Link
               data-hero-action
               to="/desserts"
-              className="group flex h-full w-full items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-5 text-[15px] lg:text-[17px] font-bold tracking-[0.015em] uppercase text-[#351C14] shadow-[0_8px_22px_rgba(12,28,60,0.22)] transition-all duration-200 hover:bg-[#351C14] hover:text-[#F7F8E9] active:scale-[0.97] whitespace-nowrap"
+              className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] group flex h-full w-full items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-5 text-[15px] lg:text-[17px] font-bold tracking-[0.015em] uppercase text-[#351C14] shadow-[0_8px_22px_rgba(12,28,60,0.22)] whitespace-nowrap"
             >
               <span>EXPLORE MENU</span>
               <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
@@ -263,7 +263,7 @@ export function SplitHorizonHero() {
             onClick={scrollToStory}
             aria-label="Scroll to Real Kashta Craft story section"
             style={{ left: '33.72%', top: '92.97%', width: '32.56%', height: '7.03%' }}
-            className="absolute z-30 flex items-center justify-center rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer"
+            className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] absolute z-30 flex items-center justify-center rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] cursor-pointer"
           >
             <span className="font-display-anton text-[22px] lg:text-[28px] tracking-[0.04em] leading-none">
               REAL KASHTA CRAFT
@@ -308,7 +308,7 @@ export function SplitHorizonHero() {
           <div className="flex flex-col items-center gap-2.5 w-full">
             <Link
               to={`/desserts?series=${activeItem.seriesSlug}`}
-              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-5 py-2 text-xs font-bold tracking-[0.02em] uppercase text-[#351C14] tabular-nums"
+              className="btn-liquid [--btn-liquid-bg:#0E4785] [--btn-liquid-ink:#F7F8E9] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-5 py-2 text-xs font-bold tracking-[0.02em] uppercase text-[#351C14] tabular-nums"
             >
               <span>{activeItem.seriesName}</span>
               <span aria-hidden="true">·</span>
@@ -347,7 +347,7 @@ export function SplitHorizonHero() {
 
             <Link
               to="/desserts"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#F7F8E9] px-4 py-2 text-xs font-bold tracking-[0.04em] uppercase text-[#351C14]"
+              className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-1.5 rounded-full bg-[#F7F8E9] px-4 py-2 text-xs font-bold tracking-[0.04em] uppercase text-[#351C14]"
             >
               <span>EXPLORE MENU</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -357,7 +357,7 @@ export function SplitHorizonHero() {
           <button
             type="button"
             onClick={scrollToStory}
-            className="w-full max-w-[320px] rounded-t-[2.25rem] bg-[#351C14] px-5 pt-3.5 pb-2 text-center text-[#F7F8E9]"
+            className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] w-full max-w-[320px] rounded-t-[2.25rem] bg-[#351C14] px-5 pt-3.5 pb-2 text-center text-[#F7F8E9]"
           >
             <span className="font-display-anton text-2xl tracking-[0.02em] leading-none">
               REAL KASHTA CRAFT

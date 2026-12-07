@@ -95,6 +95,45 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+/* Shared bottom-up liquid fill hover echoing the Contact pill across all CTA & chip buttons */
+@layer components {
+  .btn-liquid {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-liquid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--btn-liquid-bg, var(--lyl-royal));
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  .btn-liquid:hover::before,
+  .btn-liquid:focus-visible::before {
+    transform: scaleY(1);
+  }
+
+  .btn-liquid:hover,
+  .btn-liquid:focus-visible {
+    color: var(--btn-liquid-ink, var(--lyl-cream));
+  }
+
+  .btn-liquid:active {
+    transform: scale(0.96);
+  }
+}
+
 /* Milk-drop pointer (fine pointers only; CustomCursor adds .lyl-cursor to <html>) */
 @media (hover: hover) and (pointer: fine) {
   html.lyl-cursor,
@@ -134,5 +173,12 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .btn-liquid,
+  .btn-liquid::before {
+    transition: none;
+  }
+  .btn-liquid:active {
+    transform: none;
   }
 }

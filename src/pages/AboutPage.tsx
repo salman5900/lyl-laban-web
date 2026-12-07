@@ -56,14 +56,14 @@ export function AboutPage() {
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <Link
                 to="/desserts"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] transition-colors duration-200 hover:bg-[#351C14]"
+                className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full bg-[#1866B7] px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9]"
               >
                 <span>EXPLORE THE MENU</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] transition-colors duration-200 hover:bg-[#351C14] hover:text-[#F7F8E9]"
+                className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-2 rounded-full border border-[#351C14]/25 px-6 py-3 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#351C14] hover:border-[#351C14]"
               >
                 <span>PLAN EVENTS &amp; CATERING</span>
               </Link>
@@ -166,7 +166,7 @@ export function AboutPage() {
 
             <Link
               to="/contact"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#351C14] px-7 py-3.5 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9] transition-colors duration-200 hover:bg-[#1866B7]"
+              className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#351C14] px-7 py-3.5 text-xs sm:text-sm font-bold tracking-[0.04em] uppercase text-[#F7F8E9]"
             >
               <span>OPEN CONTACT DESK</span>
               <ArrowRight className="h-4 w-4" />

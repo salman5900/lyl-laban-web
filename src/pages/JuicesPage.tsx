@@ -1,24 +1,38 @@
 import { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
+import { LayoutGroup } from 'framer-motion';
 import { JUICES_MENU, JUICE_CATEGORIES } from '@/data/juices';
 import { BRAND } from '@/data/brand';
 import { PageSplitBanner } from '@/components/Layout/PageSplitBanner';
 import { JuiceCard } from '@/components/Menu/JuiceCard';
+import { ExpandedCardModal, type ExpandedMenuItem } from '@/components/Menu/ExpandedCardModal';
 
 export function JuicesPage() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof JUICE_CATEGORIES)[number]>('All');
+  const [expandedJuiceId, setExpandedJuiceId] = useState<string | null>(null);
 
   const filteredJuices = useMemo(() => {
     if (selectedCategory === 'All') return JUICES_MENU;
     return JUICES_MENU.filter((juice) => juice.category === selectedCategory);
   }, [selectedCategory]);
 
+  const expandedItem: ExpandedMenuItem | null = useMemo(() => {
+    if (!expandedJuiceId) return null;
+    const found = JUICES_MENU.find((j) => j.id === expandedJuiceId);
+    if (!found) return null;
+    return {
+      kind: 'juice',
+      layoutId: `juice-card-${found.id}`,
+      juice: found,
+    };
+  }, [expandedJuiceId]);
+
   return (
     <main id="main-content" className="bg-[#F7F8E9] text-[#351C14]">
       <PageSplitBanner
         title="JUICES & SHAKES"
         outlineTitle="CHILLED DAIRY & FRUIT POURS"
-        summary="Explore our curated beverage bar designed around Lyl Laban flavors—roasted green pistachio, ripe Alphonso mango, honeyed avocado, and cold Belgian cocoa."
+        summary="Explore our curated beverage bar designed around Lyl Laban flavors—roasted green pistachio, ripe Alphonso mango, honeyed avocado, and cold Belgian cocoa. Click any drink to view full details."
         badgeText="PREVIEW MENU · 100% VEG"
       />
 
@@ -37,11 +51,14 @@ export function JuicesPage() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold tracking-[0.04em] uppercase transition-colors duration-150 cursor-pointer ${
+                  onClick={() => {
+                    setExpandedJuiceId(null);
+                    setSelectedCategory(category);
+                  }}
+                  className={`rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold tracking-[0.04em] uppercase cursor-pointer ${
                     isSelected
                       ? 'bg-[#1866B7] text-[#F7F8E9]'
-                      : 'bg-[#F7F8E9] text-[#351C14] border border-[#351C14]/18 hover:border-[#1866B7] hover:text-[#0E4785]'
+                      : 'btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] bg-[#F7F8E9] text-[#351C14] border border-[#351C14]/18 hover:border-[#1866B7]'
                   }`}
                 >
                   {category}
@@ -59,15 +76,27 @@ export function JuicesPage() {
         </div>
       </section>
 
-      <section aria-label="Juices catalog" className="py-12 md:py-16">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {filteredJuices.map((juice) => (
-              <JuiceCard key={juice.id} juice={juice} />
-            ))}
+      <LayoutGroup id="juices-catalog">
+        <section aria-label="Juices catalog" className="py-12 md:py-16">
+          <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+              {filteredJuices.map((juice) => (
+                <JuiceCard
+                  key={juice.id}
+                  juice={juice}
+                  onExpand={() => setExpandedJuiceId(juice.id)}
+                  isExpanded={expandedJuiceId === juice.id}
+                />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        <ExpandedCardModal
+          item={expandedItem}
+          onClose={() => setExpandedJuiceId(null)}
+        />
+      </LayoutGroup>
     </main>
   );
 }
