@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -13,10 +13,17 @@ const CYCLE_INTERVAL_MS = 4100;
 export function SplitHorizonHero() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const [swipeDir, setSwipeDir] = useState<1 | -1>(1);
   const [entranceDone, setEntranceDone] = useState(Boolean(prefersReducedMotion));
   const [paused, setPaused] = useState(false);
 
   const activeItem = HERO_FLAGSHIPS[activeIndex];
+  const mobileSwipeRef = useRef<{ x: number; y: number } | null>(null);
+
+  const stepFlagship = (delta: 1 | -1) => {
+    setSwipeDir(delta);
+    setActiveIndex((prev) => (prev + delta + HERO_FLAGSHIPS.length) % HERO_FLAGSHIPS.length);
+  };
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -303,22 +310,53 @@ export function SplitHorizonHero() {
             </p>
           </div>
 
-          <div className="relative z-20 -mt-10 -mb-6 w-[278px] h-[258px] flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              <motion.img
+          <div
+            onPointerDown={(event) => {
+              mobileSwipeRef.current = { x: event.clientX, y: event.clientY };
+              setPaused(true);
+            }}
+            onPointerUp={(event) => {
+              const start = mobileSwipeRef.current;
+              mobileSwipeRef.current = null;
+              setPaused(false);
+              if (!start) return;
+              const dx = event.clientX - start.x;
+              const dy = event.clientY - start.y;
+              if (Math.abs(dx) >= 30 && Math.abs(dx) >= Math.abs(dy)) {
+                stepFlagship(dx < 0 ? 1 : -1);
+              }
+            }}
+            onPointerCancel={() => {
+              mobileSwipeRef.current = null;
+              setPaused(false);
+            }}
+            className="relative z-20 -mt-10 -mb-6 w-[278px] h-[258px] flex items-center justify-center touch-pan-y select-none cursor-grab active:cursor-grabbing"
+          >
+            <AnimatePresence mode="wait" custom={swipeDir}>
+              <motion.div
                 key={activeItem.id}
-                src={activeItem.image}
-                alt={activeItem.alt}
+                custom={swipeDir}
                 initial={
                   prefersReducedMotion
                     ? { opacity: 1, rotate: -6 }
-                    : { opacity: 0, y: 12, rotate: -9 }
+                    : { opacity: 0, x: swipeDir * 44, y: 6, rotate: -6 - swipeDir * 3 }
                 }
-                animate={{ opacity: 1, y: 0, rotate: -6 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -12, rotate: -3 }}
-                transition={{ duration: 0.35 }}
-                className="max-h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(12,24,48,0.38)]"
-              />
+                animate={{ opacity: 1, x: 0, y: 0, rotate: -6 }}
+                exit={
+                  prefersReducedMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, x: -swipeDir * 44, y: -6, rotate: -6 + swipeDir * 3 }
+                }
+                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                className="flex h-full w-full items-center justify-center pointer-events-none"
+              >
+                <img
+                  src={activeItem.image}
+                  alt={activeItem.alt}
+                  draggable={false}
+                  className="max-h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(12,24,48,0.38)]"
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
         </div>
