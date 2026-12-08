@@ -95,6 +95,15 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Shared bottom-up liquid fill hover echoing the Contact pill across all CTA & chip buttons */
 .btn-liquid {
   position: relative;

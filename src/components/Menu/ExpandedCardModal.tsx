@@ -65,8 +65,10 @@ export function ExpandedCardModal({
 
   useEffect(() => {
     if (!item) return;
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
@@ -74,7 +76,8 @@ export function ExpandedCardModal({
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [item, onClose]);
@@ -141,7 +144,7 @@ export function ExpandedCardModal({
             transition={modalTransition}
             onClick={(event) => event.stopPropagation()}
             style={{ willChange: 'transform, opacity' }}
-            className="relative z-10 w-full max-w-[920px] max-h-[88svh] overflow-y-auto rounded-[2rem] border border-[#351C14]/15 bg-[#F7F8E9] text-[#351C14] shadow-[0_32px_90px_rgba(14,20,38,0.38)]"
+            className="no-scrollbar relative z-10 w-full max-w-[920px] max-h-[88svh] overflow-y-auto rounded-[2rem] border border-[#351C14]/15 bg-[#F7F8E9] text-[#351C14] shadow-[0_32px_90px_rgba(14,20,38,0.38)]"
           >
             <div className="sticky md:absolute top-4 right-4 z-30 flex justify-end px-4 pt-4 md:p-0 pointer-events-none">
               <button
