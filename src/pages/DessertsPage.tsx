@@ -22,7 +22,7 @@ const FILTER_TABS: Array<{ id: FilterSlug; label: string }> = [
 
 export function DessertsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const rawSeries = searchParams.get('series') as FilterSlug | null;
+  const rawSeries = searchParams.get('series');
   const [variantMap, setVariantMap] = useState<Partial<Record<DessertSeriesSlug, number>>>({});
   const [expanded, setExpanded] = useState<
     | { kind: 'series'; id: DessertSeriesSlug }
@@ -30,9 +30,8 @@ export function DessertsPage() {
     | null
   >(null);
 
-  const activeFilter: FilterSlug = FILTER_TABS.some((tab) => tab.id === rawSeries)
-    ? (rawSeries as FilterSlug)
-    : 'all';
+  const activeFilter: FilterSlug =
+    FILTER_TABS.find((tab) => tab.id === rawSeries)?.id ?? 'all';
 
   const visibleSeries = useMemo(() => {
     if (activeFilter === 'signature-treats') return [];

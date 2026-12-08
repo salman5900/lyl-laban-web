@@ -3,6 +3,8 @@
  * Marked explicitly as replaceable MVP copy and pricing until store beverage list is finalized.
  */
 
+import { assetUrl } from '@/lib/assetUrl';
+
 export type JuiceCategory = 'Cream Shakes' | 'Fruit Coolers' | 'Nut & Cocoa';
 
 export interface Juice {
@@ -32,7 +34,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Chilled whole milk spun thick with roasted green pistachio butter and a spoonful of fresh Kashta.',
     highlightNote: 'Thick Egyptian Shake · 100% Veg',
-    image: '/assets/juices/pistachio-kashta-shake.png',
+    image: assetUrl('assets/juices/pistachio-kashta-shake.png'),
   },
   {
     id: 'mango-cream-smoothie',
@@ -42,7 +44,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Alphonso-inspired golden mango purée layered gently with cold sweet milk and velvety Kashta cap.',
     highlightNote: 'Sun-Ripened Fruit · No Ice Dilution',
-    image: '/assets/juices/mango-cream-smoothie.png',
+    image: assetUrl('assets/juices/mango-cream-smoothie.png'),
   },
   {
     id: 'avocado-honey-blend',
@@ -52,7 +54,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Cairo cafe classic: ripe butter avocado whipped silky with chilled milk, blossom honey, and crushed nuts.',
     highlightNote: 'Cairo Classic · Naturally Rich',
-    image: '/assets/juices/avocado-honey-blend.png',
+    image: assetUrl('assets/juices/avocado-honey-blend.png'),
   },
   {
     id: 'nutella-frappe',
@@ -62,7 +64,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Rich roasted hazelnut cocoa blended icy-smooth with milk cream and finished with dark cocoa swirl.',
     highlightNote: 'Cocoa Favorite · Thick Texture',
-    image: '/assets/juices/nutella-frappe.png',
+    image: assetUrl('assets/juices/nutella-frappe.png'),
   },
   {
     id: 'lotus-biscoff-shake',
@@ -72,7 +74,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Caramelized Biscoff cookie butter whirled with cold cream milk and toasted speculoos crumbs.',
     highlightNote: 'Spiced Caramel · Biscoff Rim',
-    image: '/assets/juices/lotus-biscoff-shake.png',
+    image: assetUrl('assets/juices/lotus-biscoff-shake.png'),
   },
   {
     id: 'strawberry-kashta-cooler',
@@ -82,7 +84,7 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Crushed chilled strawberries folded into cold dairy cream for a bright berry balance.',
     highlightNote: 'Fresh Berry Swirl · Chilled',
-    image: '/assets/juices/strawberry-kashta-cooler.png',
+    image: assetUrl('assets/juices/strawberry-kashta-cooler.png'),
   },
   {
     id: 'royal-dates-almond',
@@ -92,6 +94,6 @@ export const JUICES_MENU: Juice[] = [
     isPreview: true,
     description: 'Soft caramel Medjool dates blended slowly with toasted almonds and lightly cardamom-scented chilled milk.',
     highlightNote: 'Naturally Sweet · Roasted Almond',
-    image: '/assets/juices/royal-dates-almond.png',
+    image: assetUrl('assets/juices/royal-dates-almond.png'),
   },
 ];

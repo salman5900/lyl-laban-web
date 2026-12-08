@@ -117,7 +117,7 @@ export function CustomCursor() {
     };
 
     const onOver = (e: PointerEvent) => {
-      const t = e.target as Element | null;
+      const t = e.target instanceof Element ? e.target : null;
       typing = Boolean(t?.closest(TEXT_ENTRY));
       hovering = Boolean(t?.closest(INTERACTIVE));
       ring.dataset.hover = hovering ? 'true' : 'false';

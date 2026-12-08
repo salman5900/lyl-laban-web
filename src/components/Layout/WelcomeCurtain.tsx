@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { assetUrl } from '@/lib/assetUrl';
 
 /** Pause on the finished mark before the curtain lifts. */
 const HOLD_AFTER_VIDEO_MS = 520;
@@ -25,7 +26,7 @@ export function WelcomeCurtain() {
       return;
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
     const failsafe = window.setTimeout(dismiss, FAILSAFE_MS);
     const onKeyDown = (event: KeyboardEvent) => {
@@ -69,8 +70,8 @@ export function WelcomeCurtain() {
             style={{ mixBlendMode: 'multiply' }}
             className="block w-[min(68vw,340px)] sm:w-[min(52vw,420px)] max-h-[42svh] object-contain"
           >
-            <source src="/assets/welcome/lyl-laban-welcome.webm" type="video/webm" />
-            <source src="/assets/welcome/lyl-laban-welcome.mp4" type="video/mp4" />
+            <source src={assetUrl('assets/welcome/lyl-laban-welcome.webm')} type="video/webm" />
+            <source src={assetUrl('assets/welcome/lyl-laban-welcome.mp4')} type="video/mp4" />
           </video>
 
           <span className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-[0.14em] uppercase text-[#5F4336]">

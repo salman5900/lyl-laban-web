@@ -4,6 +4,7 @@ import { SiteFooter } from '@/components/Footer/SiteFooter';
 import { ScrollToTop } from '@/components/Layout/ScrollToTop';
 import { WelcomeCurtain } from '@/components/Layout/WelcomeCurtain';
 import { CustomCursor } from '@/components/Layout/CustomCursor';
+import { ErrorBoundary } from '@/components/Layout/ErrorBoundary';
 import { HomePage } from '@/pages/HomePage';
 import { DessertsPage } from '@/pages/DessertsPage';
 import { JuicesPage } from '@/pages/JuicesPage';
@@ -13,10 +14,10 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function App() {
   return (
-    <>
+    <ErrorBoundary>
       <WelcomeCurtain />
       <CustomCursor />
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <ScrollToTop />
         <div className="min-h-screen flex flex-col bg-[#F7F8E9] text-[#351C14]">
           <a
@@ -39,7 +40,7 @@ export function App() {
           <SiteFooter />
         </div>
       </BrowserRouter>
-    </>
+    </ErrorBoundary>
   );
 }
 

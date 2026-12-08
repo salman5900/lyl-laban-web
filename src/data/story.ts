@@ -1,3 +1,5 @@
+import { assetUrl } from '@/lib/assetUrl';
+
 export interface StoryCard {
   id: string;
   numeral: string;
@@ -23,7 +25,7 @@ export const STORY_CARDS: StoryCard[] = [
       'Balanced sweetness that lets nuts shine',
     ],
     surface: 'cocoa',
-    image: '/assets/story/story-kashta.png',
+    image: assetUrl('assets/story/story-kashta.png'),
     imageAlt: 'Warm brushed-brass spoon ladling thick fresh Egyptian Kashta cream into a ceramic bowl beside pistachios',
   },
   {
@@ -38,7 +40,7 @@ export const STORY_CARDS: StoryCard[] = [
       'Signature royal-blue Lyl Laban tubs',
     ],
     surface: 'royal',
-    image: '/assets/story/story-viral-bowls.png',
+    image: assetUrl('assets/story/story-viral-bowls.png'),
     imageAlt: 'Lyl Laban Salankatiya and Louah bowls in signature navy tubs on Milk Cream stone',
   },
   {
@@ -53,7 +55,7 @@ export const STORY_CARDS: StoryCard[] = [
       'Sharp crackle over cloud-soft sponge',
     ],
     surface: 'cream',
-    image: '/assets/story/story-cakes.png',
+    image: assetUrl('assets/story/story-cakes.png'),
     imageAlt: 'Silver dessert spoon cutting through layered Fazea chocolate crunch cake and pistachio Hebba cake tin',
   },
   {
@@ -68,7 +70,7 @@ export const STORY_CARDS: StoryCard[] = [
       'Fresh-chopped toppings every shift',
     ],
     surface: 'espresso',
-    image: '/assets/story/story-daily.png',
+    image: assetUrl('assets/story/story-daily.png'),
     imageAlt: 'Chilled glass milk carafe surrounded by brass bowls of pistachios, strawberries, lotus crumbs, and fresh Kashta cream',
     showVegMark: true,
   },

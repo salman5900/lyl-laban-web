@@ -1,5 +1,7 @@
 # Lyl Laban — Egypt's Milk, Crafted Fresh
 
+**Live Site:** https://salman5900.github.io/lyl-laban-web/
+
 Official web showcase and interactive menu application for **Lyl Laban** — celebrating Cairo's slow-simmered **Kashta** cream bowls, layered dessert tins, chilled cakes, and thick shakes in India (`100% Vegetarian · INR ₹`).
 
 ## Features
@@ -37,3 +39,13 @@ npm run preview
 ## Configuration
 
 Update store addresses, hours, WhatsApp numbers, email, and delivery storefront URLs in `src/data/brand.ts`, desserts in `src/data/desserts.ts`, and beverages in `src/data/juices.ts`.
+
+## Deployment (GitHub Pages CI/CD)
+
+Pushing to `main` automatically builds `dist/` and deploys it to the `gh-pages` branch via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+
+```bash
+git push origin main
+```
+
+In your GitHub repository under **Settings → Pages**, verify **Source** is set to **Deploy from a branch** with branch `gh-pages` and folder `/ (root)`.

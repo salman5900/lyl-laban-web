@@ -3,6 +3,7 @@ import { ArrowRight, Check, MapPin, ShieldCheck, Sparkles } from 'lucide-react';
 import { BRAND } from '@/data/brand';
 import { PageSplitBanner } from '@/components/Layout/PageSplitBanner';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
+import { assetUrl } from '@/lib/assetUrl';
 
 const KITCHEN_STANDARDS = [
   {
@@ -73,7 +74,7 @@ export function AboutPage() {
           <div className="lg:col-span-6">
             <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[#351C14]/14 bg-[#F5F2E6]">
               <img
-                src="/assets/story/story-kashta.png"
+                src={assetUrl('assets/story/story-kashta.png')}
                 alt="Fresh Egyptian Kashta clotted cream being spooned alongside roasted pistachios"
                 className="h-full w-full object-cover"
               />
@@ -88,7 +89,7 @@ export function AboutPage() {
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[#F7F8E9]/16">
               <img
-                src="/assets/story/story-daily.png"
+                src={assetUrl('assets/story/story-daily.png')}
                 alt="Chilled dairy carafe and fresh toppings prepared daily in the Lyl Laban vegetarian kitchen"
                 className="h-full w-full object-cover"
               />
