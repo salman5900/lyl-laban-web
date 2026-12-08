@@ -1,15 +1,16 @@
+import type { MouseEvent } from 'react';
 import { ArrowUpRight, Maximize2, MessageCircle } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { DessertSeries } from '@/data/desserts';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
-import { APPLE_CARD_SPRING } from './ExpandedCardModal';
+import { rectFromEvent, type OriginRect } from './ExpandedCardModal';
 
 interface DessertSeriesCardProps {
   series: DessertSeries;
   selectedVariantIndex: number;
   onSelectVariant: (nextIndex: number) => void;
-  onExpand: () => void;
+  onExpand: (originRect: OriginRect) => void;
   isExpanded?: boolean;
   highlighted?: boolean;
 }
@@ -23,20 +24,21 @@ export function DessertSeriesCard({
   highlighted = false,
 }: DessertSeriesCardProps) {
   const prefersReducedMotion = useReducedMotion();
-  const layoutId = `dessert-series-${series.id}`;
 
   const activeVariant = series.variants[selectedVariantIndex] ?? series.variants[0];
   const whatsappUrl = buildWhatsAppUrl(
     `Hi ${BRAND.name}, I'd like to inquire about ordering ${series.name} (${activeVariant.name} · ${BRAND.currencySymbol}${series.priceInr}).`
   );
 
+  const handleExpand = (event: MouseEvent<HTMLButtonElement>) => {
+    onExpand(rectFromEvent(event));
+  };
+
   return (
-    <motion.article
-      layoutId={prefersReducedMotion ? undefined : layoutId}
-      transition={prefersReducedMotion ? { duration: 0.1 } : APPLE_CARD_SPRING}
+    <article
       className={`group relative flex flex-col justify-between rounded-[1.75rem] border bg-[#F5F2E6] p-5 sm:p-6 transition-all duration-300 ${
         isExpanded
-          ? 'opacity-0 pointer-events-none'
+          ? 'opacity-45 pointer-events-none'
           : highlighted
             ? 'border-[#1866B7] shadow-[0_14px_34px_rgba(24,102,183,0.16)] hover:-translate-y-1'
             : 'border-[#351C14]/14 hover:-translate-y-1 hover:border-[#1866B7]/45 hover:shadow-[0_16px_36px_rgba(53,28,20,0.1)]'
@@ -45,14 +47,13 @@ export function DessertSeriesCard({
       {/* Stretched accessible trigger so clicking card body/photo glides it cleanly to center */}
       <button
         type="button"
-        onClick={onExpand}
+        onClick={handleExpand}
         aria-label={`Expand ${series.name} dessert details`}
         className="absolute inset-0 z-0 rounded-[1.75rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#1866B7]"
       />
 
       <div>
-        <motion.div
-          layoutId={prefersReducedMotion ? undefined : `${layoutId}-media`}
+        <div
           className="relative z-10 pointer-events-none aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-[#351C14]/8 border border-[#351C14]/10"
         >
           <AnimatePresence mode="wait">
@@ -81,7 +82,7 @@ export function DessertSeriesCard({
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
-        </motion.div>
+        </div>
 
         <div className="relative z-10 pointer-events-none mt-5 flex items-start justify-between gap-4">
           <div>
@@ -159,6 +160,6 @@ export function DessertSeriesCard({
           <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 }

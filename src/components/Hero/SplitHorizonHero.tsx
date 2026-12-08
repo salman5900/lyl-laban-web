@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import garnishLeft from '@plates/garnish-bottom-left.png';
-import garnishRight from '@plates/garnish-bottom-right.png';
+import garnishLeft from '@plates/garnish-bottom-left.webp';
+import garnishRight from '@plates/garnish-bottom-right.webp';
 import { BRAND } from '@/data/brand';
 import { HERO_FLAGSHIPS } from '@/data/desserts';
 import { FssaiVegMark } from '../FssaiVegMark/FssaiVegMark';
@@ -37,7 +37,13 @@ export function SplitHorizonHero() {
 
   const scrollToStory = () => {
     const el = document.getElementById('story-stack');
-    el?.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    if (!el) return;
+    // Offset by the compact scrolled fixed header (~72px) so "HOW CAIRO'S MILK RITUAL CAME ALIVE" lands cleanly below it
+    const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72);
+    window.scrollTo({
+      top: targetTop,
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    });
   };
 
   return (
@@ -257,18 +263,31 @@ export function SplitHorizonHero() {
             </Link>
           </div>
 
-          {/* Bottom margin peek: Deep Cocoa Anton arch bridging directly into StickyStoryStack */}
-          <button
-            type="button"
-            onClick={scrollToStory}
-            aria-label="Scroll to Real Kashta Craft story section"
+          {/* Bottom margin peek: Anchored Deep Cocoa pull-tab with crisp perforated tear seam on hover */}
+          <div
             style={{ left: '33.72%', top: '92.97%', width: '32.56%', height: '7.03%' }}
-            className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] absolute z-30 flex items-center justify-center rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] cursor-pointer"
+            className="group absolute z-30"
           >
-            <span className="font-display-anton text-[22px] lg:text-[28px] tracking-[0.04em] leading-none">
-              REAL KASHTA CRAFT
-            </span>
-          </button>
+            {/* Recessed tear slot anchored to the bottom #351C14 story edge (never floats with a blue gap) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-4 bg-[#221009] border-t-2 border-dashed border-[#F7F8E9]/55 shadow-[inset_0_4px_10px_rgba(0,0,0,0.45)] opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            />
+            <button
+              type="button"
+              onClick={scrollToStory}
+              aria-label="Scroll to Real Kashta Craft story section"
+              className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] border-b-2 border-dashed border-transparent shadow-[0_-6px_22px_rgba(20,12,8,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 group-hover:border-[#F7F8E9]/65 group-active:-translate-y-1 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className="h-1 w-9 rounded-full bg-[#F7F8E9]/45 transition-all duration-300 group-hover:w-14 group-hover:bg-[#F7F8E9]/90"
+              />
+              <span className="font-display-anton text-[22px] lg:text-[27px] tracking-[0.04em] leading-none">
+                REAL KASHTA CRAFT
+              </span>
+            </button>
+          </div>
         </motion.div>
       </div>
 
@@ -354,15 +373,25 @@ export function SplitHorizonHero() {
             </Link>
           </div>
 
-          <button
-            type="button"
-            onClick={scrollToStory}
-            className="btn-liquid [--btn-liquid-bg:#1866B7] [--btn-liquid-ink:#F7F8E9] w-full max-w-[320px] rounded-t-[2.25rem] bg-[#351C14] px-5 pt-3.5 pb-2 text-center text-[#F7F8E9]"
-          >
-            <span className="font-display-anton text-2xl tracking-[0.02em] leading-none">
-              REAL KASHTA CRAFT
-            </span>
-          </button>
+          <div className="group relative w-full max-w-[320px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[#221009] border-t-2 border-dashed border-[#F7F8E9]/55 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+            />
+            <button
+              type="button"
+              onClick={scrollToStory}
+              className="relative z-10 flex w-full flex-col items-center gap-1 rounded-t-[2.25rem] bg-[#351C14] px-5 pt-3 pb-2 text-center text-[#F7F8E9] border-b-2 border-dashed border-transparent shadow-[0_-4px_18px_rgba(20,12,8,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:border-[#F7F8E9]/65 group-active:-translate-y-0.5 cursor-pointer"
+            >
+              <span
+                aria-hidden="true"
+                className="h-1 w-8 rounded-full bg-[#F7F8E9]/45 transition-all duration-300 group-hover:w-12 group-hover:bg-[#F7F8E9]/90"
+              />
+              <span className="font-display-anton text-2xl tracking-[0.02em] leading-none">
+                REAL KASHTA CRAFT
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

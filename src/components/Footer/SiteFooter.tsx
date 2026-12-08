@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
-import brandLogo from '@plates/brand-logo.png';
+import brandLogo from '@plates/brand-logo.webp';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
 

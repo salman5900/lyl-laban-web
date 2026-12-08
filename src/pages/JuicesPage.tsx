@@ -1,15 +1,21 @@
 import { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
-import { LayoutGroup } from 'framer-motion';
 import { JUICES_MENU, JUICE_CATEGORIES } from '@/data/juices';
 import { BRAND } from '@/data/brand';
 import { PageSplitBanner } from '@/components/Layout/PageSplitBanner';
 import { JuiceCard } from '@/components/Menu/JuiceCard';
-import { ExpandedCardModal, type ExpandedMenuItem } from '@/components/Menu/ExpandedCardModal';
+import {
+  ExpandedCardModal,
+  type ExpandedMenuItem,
+  type OriginRect,
+} from '@/components/Menu/ExpandedCardModal';
 
 export function JuicesPage() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof JUICE_CATEGORIES)[number]>('All');
-  const [expandedJuiceId, setExpandedJuiceId] = useState<string | null>(null);
+  const [expandedJuice, setExpandedJuice] = useState<{
+    id: string;
+    originRect: OriginRect;
+  } | null>(null);
 
   const filteredJuices = useMemo(() => {
     if (selectedCategory === 'All') return JUICES_MENU;
@@ -17,15 +23,15 @@ export function JuicesPage() {
   }, [selectedCategory]);
 
   const expandedItem: ExpandedMenuItem | null = useMemo(() => {
-    if (!expandedJuiceId) return null;
-    const found = JUICES_MENU.find((j) => j.id === expandedJuiceId);
+    if (!expandedJuice) return null;
+    const found = JUICES_MENU.find((j) => j.id === expandedJuice.id);
     if (!found) return null;
     return {
       kind: 'juice',
-      layoutId: `juice-card-${found.id}`,
+      originRect: expandedJuice.originRect,
       juice: found,
     };
-  }, [expandedJuiceId]);
+  }, [expandedJuice]);
 
   return (
     <main id="main-content" className="bg-[#F7F8E9] text-[#351C14]">
@@ -52,7 +58,7 @@ export function JuicesPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => {
-                    setExpandedJuiceId(null);
+                    setExpandedJuice(null);
                     setSelectedCategory(category);
                   }}
                   className={`rounded-full px-5 py-2.5 text-xs sm:text-[13px] font-bold tracking-[0.04em] uppercase cursor-pointer ${
@@ -76,27 +82,25 @@ export function JuicesPage() {
         </div>
       </section>
 
-      <LayoutGroup id="juices-catalog">
-        <section aria-label="Juices catalog" className="py-12 md:py-16">
-          <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {filteredJuices.map((juice) => (
-                <JuiceCard
-                  key={juice.id}
-                  juice={juice}
-                  onExpand={() => setExpandedJuiceId(juice.id)}
-                  isExpanded={expandedJuiceId === juice.id}
-                />
-              ))}
-            </div>
+      <section aria-label="Juices catalog" className="py-12 md:py-16">
+        <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredJuices.map((juice) => (
+              <JuiceCard
+                key={juice.id}
+                juice={juice}
+                onExpand={(originRect) => setExpandedJuice({ id: juice.id, originRect })}
+                isExpanded={expandedJuice?.id === juice.id}
+              />
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <ExpandedCardModal
-          item={expandedItem}
-          onClose={() => setExpandedJuiceId(null)}
-        />
-      </LayoutGroup>
+      <ExpandedCardModal
+        item={expandedItem}
+        onClose={() => setExpandedJuice(null)}
+      />
     </main>
   );
 }

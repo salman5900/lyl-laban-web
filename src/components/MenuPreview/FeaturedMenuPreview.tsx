@@ -1,15 +1,16 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Maximize2, MessageCircle } from 'lucide-react';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { DESSERT_SERIES, type DessertSeriesSlug } from '@/data/desserts';
 import { JUICES_MENU } from '@/data/juices';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
 import {
-  APPLE_CARD_SPRING,
   ExpandedCardModal,
+  rectFromEvent,
   type ExpandedMenuItem,
+  type OriginRect,
 } from '@/components/Menu/ExpandedCardModal';
 
 const PREVIEW_JUICES = JUICES_MENU.slice(0, 4);
@@ -18,8 +19,8 @@ export function FeaturedMenuPreview() {
   const [selectedSeriesId, setSelectedSeriesId] = useState<DessertSeriesSlug>(DESSERT_SERIES[0].id);
   const [variantMap, setVariantMap] = useState<Partial<Record<DessertSeriesSlug, number>>>({});
   const [expanded, setExpanded] = useState<
-    | { kind: 'series'; id: DessertSeriesSlug }
-    | { kind: 'juice'; id: string }
+    | { kind: 'series'; id: DessertSeriesSlug; originRect: OriginRect }
+    | { kind: 'juice'; id: string; originRect: OriginRect }
     | null
   >(null);
   const prefersReducedMotion = useReducedMotion();
@@ -39,7 +40,7 @@ export function FeaturedMenuPreview() {
       const series = DESSERT_SERIES.find((s) => s.id === expanded.id) ?? activeSeries;
       return {
         kind: 'series',
-        layoutId: `home-series-${series.id}`,
+        originRect: expanded.originRect,
         series,
         variantIndex: variantMap[series.id] ?? 0,
         showRouteCta: true,
@@ -49,7 +50,7 @@ export function FeaturedMenuPreview() {
     if (!juice) return null;
     return {
       kind: 'juice',
-      layoutId: `home-juice-${juice.id}`,
+      originRect: expanded.originRect,
       juice,
       showRouteCta: true,
     };
@@ -79,10 +80,9 @@ export function FeaturedMenuPreview() {
           </Link>
         </div>
 
-        <LayoutGroup id="home-menu-preview">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-            {/* Interactive 5 Dessert Series preview card */}
-            <div className="lg:col-span-7 flex flex-col justify-between rounded-[2rem] border border-[#351C14]/15 bg-[#F5F2E6] p-6 sm:p-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          {/* Interactive 5 Dessert Series preview card */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-[2rem] border border-[#351C14]/15 bg-[#F5F2E6] p-6 sm:p-8">
               <div>
                 <div
                   className="flex flex-wrap gap-2 pb-6"
@@ -110,26 +110,29 @@ export function FeaturedMenuPreview() {
                   })}
                 </div>
 
-                <motion.div
-                  layoutId={prefersReducedMotion ? undefined : `home-series-${activeSeries.id}`}
-                  transition={prefersReducedMotion ? { duration: 0.1 } : APPLE_CARD_SPRING}
+                <div
                   className={`group relative rounded-[1.5rem] p-3 -m-3 transition-colors duration-200 ${
                     seriesExpanded
-                      ? 'opacity-0 pointer-events-none'
+                      ? 'opacity-45 pointer-events-none'
                       : 'hover:bg-[#F7F8E9]/70'
                   }`}
                 >
                   <button
                     type="button"
-                    onClick={() => setExpanded({ kind: 'series', id: activeSeries.id })}
+                    onClick={(event) =>
+                      setExpanded({
+                        kind: 'series',
+                        id: activeSeries.id,
+                        originRect: rectFromEvent(event),
+                      })
+                    }
                     aria-label={`Expand ${activeSeries.name} preview details`}
                     className="absolute inset-0 z-0 rounded-[1.5rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1866B7]"
                   />
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
                     <div className="sm:col-span-6 relative z-10 pointer-events-none">
-                      <motion.div
-                        layoutId={prefersReducedMotion ? undefined : `home-series-${activeSeries.id}-media`}
+                      <div
                         className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#351C14]/8 border border-[#351C14]/12"
                       >
                         <AnimatePresence mode="wait">
@@ -150,7 +153,7 @@ export function FeaturedMenuPreview() {
                         >
                           <Maximize2 className="h-3.5 w-3.5" />
                         </span>
-                      </motion.div>
+                      </div>
                     </div>
 
                     <div className="sm:col-span-6 relative z-10 flex flex-col gap-3.5">
@@ -212,7 +215,7 @@ export function FeaturedMenuPreview() {
                       </p>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
               <div className="mt-7 pt-6 border-t border-[#351C14]/12 flex flex-wrap items-center gap-3">
@@ -258,27 +261,28 @@ export function FeaturedMenuPreview() {
                     const isOpen = expanded?.kind === 'juice' && expanded.id === juice.id;
                     return (
                       <li key={juice.id}>
-                        <motion.button
+                        <button
                           type="button"
-                          layoutId={prefersReducedMotion ? undefined : `home-juice-${juice.id}`}
-                          transition={prefersReducedMotion ? { duration: 0.1 } : APPLE_CARD_SPRING}
-                          onClick={() => setExpanded({ kind: 'juice', id: juice.id })}
+                          onClick={(event) =>
+                            setExpanded({
+                              kind: 'juice',
+                              id: juice.id,
+                              originRect: rectFromEvent(event),
+                            })
+                          }
                           aria-label={`Expand ${juice.name} drink details`}
                           className={`group flex w-full items-center gap-3.5 rounded-2xl bg-[#0E4785]/60 border border-[#F7F8E9]/16 p-2.5 pr-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0E4785] hover:border-[#F7F8E9]/38 cursor-pointer ${
-                            isOpen ? 'opacity-0 pointer-events-none' : ''
+                            isOpen ? 'opacity-45 pointer-events-none' : ''
                           }`}
                         >
-                          <motion.div
-                            layoutId={prefersReducedMotion ? undefined : `home-juice-${juice.id}-media`}
-                            className="h-14 w-16 shrink-0 overflow-hidden rounded-xl"
-                          >
+                          <div className="h-14 w-16 shrink-0 overflow-hidden rounded-xl">
                             <img
                               src={juice.image}
                               alt={juice.name}
                               loading="lazy"
                               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                          </motion.div>
+                          </div>
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <p className="font-bold text-sm leading-snug text-[#F7F8E9]">{juice.name}</p>
                             <p className="text-xs leading-snug text-[#F7F8E9]/82">{juice.highlightNote}</p>
@@ -290,7 +294,7 @@ export function FeaturedMenuPreview() {
                             </span>
                             <Maximize2 className="h-3.5 w-3.5 text-[#F7F8E9]/70 transition-transform duration-200 group-hover:scale-110 group-hover:text-[#F7F8E9]" />
                           </div>
-                        </motion.button>
+                        </button>
                       </li>
                     );
                   })}
@@ -316,7 +320,6 @@ export function FeaturedMenuPreview() {
               setVariantMap((prev) => ({ ...prev, [seriesId]: nextIndex }))
             }
           />
-        </LayoutGroup>
       </div>
     </section>
   );

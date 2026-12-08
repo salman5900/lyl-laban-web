@@ -158,7 +158,7 @@ export function StickyStoryStack() {
     <section
       id="story-stack"
       aria-labelledby="story-stack-heading"
-      className="relative bg-[#351C14] overflow-x-clip pt-12 md:pt-16 pb-20 md:pb-28"
+      className="relative scroll-mt-[72px] bg-[#351C14] overflow-x-clip pt-12 md:pt-16 pb-20 md:pb-28"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 md:pb-14 border-b border-[#F7F8E9]/14">

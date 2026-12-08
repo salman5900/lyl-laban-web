@@ -1,44 +1,42 @@
+import type { MouseEvent } from 'react';
 import { ArrowUpRight, Maximize2, MessageCircle } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import type { Juice } from '@/data/juices';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
-import { APPLE_CARD_SPRING } from './ExpandedCardModal';
+import { rectFromEvent, type OriginRect } from './ExpandedCardModal';
 
 interface JuiceCardProps {
   juice: Juice;
-  onExpand: () => void;
+  onExpand: (originRect: OriginRect) => void;
   isExpanded?: boolean;
 }
 
 export function JuiceCard({ juice, onExpand, isExpanded = false }: JuiceCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const layoutId = `juice-card-${juice.id}`;
-
   const whatsappUrl = buildWhatsAppUrl(
     `Hi ${BRAND.name}, is ${juice.name} (${BRAND.currencySymbol}${juice.priceInr}) available at the store today?`
   );
 
+  const handleExpand = (event: MouseEvent<HTMLButtonElement>) => {
+    onExpand(rectFromEvent(event));
+  };
+
   return (
-    <motion.article
-      layoutId={prefersReducedMotion ? undefined : layoutId}
-      transition={prefersReducedMotion ? { duration: 0.1 } : APPLE_CARD_SPRING}
+    <article
       className={`group relative flex flex-col justify-between rounded-[1.5rem] border border-[#351C14]/14 bg-[#F5F2E6] p-5 transition-all duration-300 ${
         isExpanded
-          ? 'opacity-0 pointer-events-none'
+          ? 'opacity-45 pointer-events-none'
           : 'hover:-translate-y-1 hover:border-[#1866B7]/45 hover:shadow-[0_14px_34px_rgba(24,102,183,0.14)]'
       }`}
     >
       <button
         type="button"
-        onClick={onExpand}
+        onClick={handleExpand}
         aria-label={`Expand ${juice.name} details`}
         className="absolute inset-0 z-0 rounded-[1.5rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#1866B7]"
       />
 
       <div>
-        <motion.div
-          layoutId={prefersReducedMotion ? undefined : `${layoutId}-media`}
+        <div
           className="relative z-10 pointer-events-none aspect-[4/3] w-full overflow-hidden rounded-[1.1rem] bg-[#1866B7]/10 border border-[#351C14]/10"
         >
           <img
@@ -56,7 +54,7 @@ export function JuiceCard({ juice, onExpand, isExpanded = false }: JuiceCardProp
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
-        </motion.div>
+        </div>
 
         <div className="relative z-10 pointer-events-none mt-4 flex items-start justify-between gap-3">
           <div>
@@ -97,6 +95,6 @@ export function JuiceCard({ juice, onExpand, isExpanded = false }: JuiceCardProp
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, MessageCircle, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -7,29 +7,39 @@ import type { Juice } from '@/data/juices';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
 
-export const APPLE_CARD_SPRING = {
-  type: 'spring' as const,
-  stiffness: 210,
-  damping: 26,
-  mass: 0.95,
-};
+export interface OriginRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export function rectFromEvent(event: MouseEvent<HTMLElement>): OriginRect {
+  const rect = event.currentTarget.getBoundingClientRect();
+  return {
+    left: rect.left,
+    top: rect.top,
+    width: rect.width,
+    height: rect.height,
+  };
+}
 
 export type ExpandedMenuItem =
   | {
       kind: 'series';
-      layoutId: string;
+      originRect?: OriginRect;
       series: DessertSeries;
       variantIndex: number;
       showRouteCta?: boolean;
     }
   | {
       kind: 'treat';
-      layoutId: string;
+      originRect?: OriginRect;
       treat: SignatureTreat;
     }
   | {
       kind: 'juice';
-      layoutId: string;
+      originRect?: OriginRect;
       juice: Juice;
       showRouteCta?: boolean;
     };
@@ -40,9 +50,11 @@ interface ExpandedCardModalProps {
   onSelectSeriesVariant?: (seriesId: DessertSeries['id'], nextIndex: number) => void;
 }
 
+const MODAL_EASE = [0.16, 1, 0.3, 1] as const;
+
 /**
- * Apple Today-style shared-element expanded view: smoothly morphs from the clicked grid card
- * into screen center over a blurred backdrop, displaying full-view media + controls without cramped scroll.
+ * Apple Today-style centered showcase modal: glides smoothly from the clicked card's
+ * screen position into center using GPU-only uniform scale + translate + opacity (zero stretch, wobble, or blur lag).
  */
 export function ExpandedCardModal({
   item,
@@ -67,7 +79,24 @@ export function ExpandedCardModal({
     };
   }, [item, onClose]);
 
-  const springTransition = prefersReducedMotion ? { duration: 0.15 } : APPLE_CARD_SPRING;
+  const originOffset = (() => {
+    if (prefersReducedMotion || typeof window === 'undefined' || !item?.originRect) {
+      return { x: 0, y: prefersReducedMotion ? 0 : 18 };
+    }
+    const { left, top, width, height } = item.originRect;
+    const maxShiftX = window.innerWidth * 0.28;
+    const maxShiftY = window.innerHeight * 0.28;
+    const rawX = left + width / 2 - window.innerWidth / 2;
+    const rawY = top + height / 2 - window.innerHeight / 2;
+    return {
+      x: Math.max(-maxShiftX, Math.min(maxShiftX, rawX * 0.65)),
+      y: Math.max(-maxShiftY, Math.min(maxShiftY, rawY * 0.65)),
+    };
+  })();
+
+  const modalTransition = prefersReducedMotion
+    ? { duration: 0.14 }
+    : { duration: 0.34, ease: MODAL_EASE };
 
   return (
     <AnimatePresence>
@@ -76,18 +105,18 @@ export function ExpandedCardModal({
           key="expanded-card-overlay"
           className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-6 md:p-10"
         >
-          {/* Blurred backdrop */}
+          {/* Scrim backdrop (lightweight opacity fade only — avoids GPU backdrop-blur stutter) */}
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: prefersReducedMotion ? 0.12 : 0.24, ease: [0.22, 1, 0.36, 1] }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#1B0E09]/55 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#1B0E09]/62"
           />
 
-          {/* Morphing centered showcase card */}
+          {/* Centered showcase card emerging smoothly from clicked origin */}
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -98,9 +127,20 @@ export function ExpandedCardModal({
                   ? item.treat.name
                   : item.juice.name
             }
-            layoutId={prefersReducedMotion ? undefined : item.layoutId}
-            transition={springTransition}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: originOffset.x, y: originOffset.y, scale: 0.78 }
+            }
+            animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, x: originOffset.x * 0.85, y: originOffset.y * 0.85, scale: 0.82 }
+            }
+            transition={modalTransition}
             onClick={(event) => event.stopPropagation()}
+            style={{ willChange: 'transform, opacity' }}
             className="relative z-10 w-full max-w-[920px] max-h-[88svh] overflow-y-auto rounded-[2rem] border border-[#351C14]/15 bg-[#F7F8E9] text-[#351C14] shadow-[0_32px_90px_rgba(14,20,38,0.38)]"
           >
             <div className="sticky md:absolute top-4 right-4 z-30 flex justify-end px-4 pt-4 md:p-0 pointer-events-none">
@@ -155,8 +195,7 @@ function SeriesExpandedBody({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 items-stretch -mt-14 md:mt-0">
-      <motion.div
-        layoutId={prefersReducedMotion ? undefined : `${item.layoutId}-media`}
+      <div
         className="md:col-span-6 relative aspect-[16/10] md:aspect-auto md:min-h-[430px] w-full overflow-hidden bg-[#351C14]/8"
       >
         <AnimatePresence mode="wait">
@@ -176,7 +215,7 @@ function SeriesExpandedBody({
             {activeVariant.badge}
           </span>
         ) : null}
-      </motion.div>
+      </div>
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -287,8 +326,7 @@ function TreatExpandedBody({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 items-stretch -mt-14 md:mt-0">
-      <motion.div
-        layoutId={prefersReducedMotion ? undefined : `${item.layoutId}-media`}
+      <div
         className="md:col-span-6 aspect-[16/10] md:aspect-auto md:min-h-[390px] w-full overflow-hidden bg-[#351C14]/8"
       >
         <img
@@ -296,7 +334,7 @@ function TreatExpandedBody({
           alt={treat.name}
           className="h-full w-full object-cover"
         />
-      </motion.div>
+      </div>
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
@@ -363,8 +401,7 @@ function JuiceExpandedBody({
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 items-stretch -mt-14 md:mt-0">
-      <motion.div
-        layoutId={prefersReducedMotion ? undefined : `${item.layoutId}-media`}
+      <div
         className="md:col-span-6 relative aspect-[16/10] md:aspect-auto md:min-h-[390px] w-full overflow-hidden bg-[#1866B7]/10"
       >
         <img
@@ -375,7 +412,7 @@ function JuiceExpandedBody({
         <span className="absolute top-4 left-4 rounded-full bg-[#1866B7] px-3.5 py-1.5 text-xs font-bold tracking-[0.06em] uppercase text-[#F7F8E9]">
           {juice.category}
         </span>
-      </motion.div>
+      </div>
 
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}

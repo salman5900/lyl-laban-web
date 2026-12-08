@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { LayoutGroup } from 'framer-motion';
 import { DESSERT_SERIES, SIGNATURE_TREATS, type DessertSeriesSlug } from '@/data/desserts';
 import { BRAND } from '@/data/brand';
 import { PageSplitBanner } from '@/components/Layout/PageSplitBanner';
 import { DessertSeriesCard } from '@/components/Menu/DessertSeriesCard';
 import { SignatureTreatCard } from '@/components/Menu/SignatureTreatCard';
-import { ExpandedCardModal, type ExpandedMenuItem } from '@/components/Menu/ExpandedCardModal';
+import {
+  ExpandedCardModal,
+  type ExpandedMenuItem,
+  type OriginRect,
+} from '@/components/Menu/ExpandedCardModal';
 
 type FilterSlug = 'all' | DessertSeriesSlug | 'signature-treats';
 
@@ -25,8 +28,8 @@ export function DessertsPage() {
   const rawSeries = searchParams.get('series');
   const [variantMap, setVariantMap] = useState<Partial<Record<DessertSeriesSlug, number>>>({});
   const [expanded, setExpanded] = useState<
-    | { kind: 'series'; id: DessertSeriesSlug }
-    | { kind: 'treat'; id: string }
+    | { kind: 'series'; id: DessertSeriesSlug; originRect: OriginRect }
+    | { kind: 'treat'; id: string; originRect: OriginRect }
     | null
   >(null);
 
@@ -57,7 +60,7 @@ export function DessertsPage() {
       if (!found) return null;
       return {
         kind: 'series',
-        layoutId: `dessert-series-${found.id}`,
+        originRect: expanded.originRect,
         series: found,
         variantIndex: variantMap[found.id] ?? 0,
       };
@@ -66,7 +69,7 @@ export function DessertsPage() {
     if (!foundTreat) return null;
     return {
       kind: 'treat',
-      layoutId: `signature-treat-${foundTreat.id}`,
+      originRect: expanded.originRect,
       treat: foundTreat,
     };
   }, [expanded, variantMap]);
@@ -111,29 +114,30 @@ export function DessertsPage() {
         </div>
       </section>
 
-      <LayoutGroup id="desserts-catalog">
-        {/* Dessert Series Cards */}
-        {visibleSeries.length > 0 ? (
-          <section aria-label="Dessert Series catalog" className="py-12 md:py-16">
-            <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
-              <div
-                className={`grid gap-7 ${
-                  visibleSeries.length === 1
-                    ? 'grid-cols-1 max-w-[680px]'
-                    : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3'
-                }`}
-              >
-                {visibleSeries.map((series) => (
-                  <DessertSeriesCard
-                    key={series.id}
-                    series={series}
-                    selectedVariantIndex={variantMap[series.id] ?? 0}
-                    onSelectVariant={(nextIndex) =>
-                      setVariantMap((prev) => ({ ...prev, [series.id]: nextIndex }))
-                    }
-                    onExpand={() => setExpanded({ kind: 'series', id: series.id })}
-                    isExpanded={expanded?.kind === 'series' && expanded.id === series.id}
-                    highlighted={activeFilter === series.id}
+      {/* Dessert Series Cards */}
+      {visibleSeries.length > 0 ? (
+        <section aria-label="Dessert Series catalog" className="py-12 md:py-16">
+          <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
+            <div
+              className={`grid gap-7 ${
+                visibleSeries.length === 1
+                  ? 'grid-cols-1 max-w-[680px]'
+                  : 'grid-cols-1 md:grid-cols-2 xl:grid-cols-3'
+              }`}
+            >
+              {visibleSeries.map((series) => (
+                <DessertSeriesCard
+                  key={series.id}
+                  series={series}
+                  selectedVariantIndex={variantMap[series.id] ?? 0}
+                  onSelectVariant={(nextIndex) =>
+                    setVariantMap((prev) => ({ ...prev, [series.id]: nextIndex }))
+                  }
+                  onExpand={(originRect) =>
+                    setExpanded({ kind: 'series', id: series.id, originRect })
+                  }
+                  isExpanded={expanded?.kind === 'series' && expanded.id === series.id}
+                  highlighted={activeFilter === series.id}
                   />
                 ))}
               </div>
@@ -165,23 +169,24 @@ export function DessertsPage() {
                   <SignatureTreatCard
                     key={treat.id}
                     treat={treat}
-                    onExpand={() => setExpanded({ kind: 'treat', id: treat.id })}
-                    isExpanded={expanded?.kind === 'treat' && expanded.id === treat.id}
-                  />
-                ))}
-              </div>
+                  onExpand={(originRect) =>
+                    setExpanded({ kind: 'treat', id: treat.id, originRect })
+                  }
+                  isExpanded={expanded?.kind === 'treat' && expanded.id === treat.id}
+                />
+              ))}
             </div>
-          </section>
-        ) : null}
+          </div>
+        </section>
+      ) : null}
 
-        <ExpandedCardModal
-          item={expandedItem}
-          onClose={() => setExpanded(null)}
-          onSelectSeriesVariant={(seriesId, nextIndex) =>
-            setVariantMap((prev) => ({ ...prev, [seriesId]: nextIndex }))
-          }
-        />
-      </LayoutGroup>
+      <ExpandedCardModal
+        item={expandedItem}
+        onClose={() => setExpanded(null)}
+        onSelectSeriesVariant={(seriesId, nextIndex) =>
+          setVariantMap((prev) => ({ ...prev, [seriesId]: nextIndex }))
+        }
+      />
     </main>
   );
 }

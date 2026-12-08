@@ -1,13 +1,13 @@
+import type { MouseEvent } from 'react';
 import { ArrowUpRight, Maximize2, MessageCircle } from 'lucide-react';
-import { motion, useReducedMotion } from 'framer-motion';
 import type { SignatureTreat } from '@/data/desserts';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
-import { APPLE_CARD_SPRING } from './ExpandedCardModal';
+import { rectFromEvent, type OriginRect } from './ExpandedCardModal';
 
 interface SignatureTreatCardProps {
   treat: SignatureTreat;
-  onExpand: () => void;
+  onExpand: (originRect: OriginRect) => void;
   isExpanded?: boolean;
 }
 
@@ -16,33 +16,31 @@ export function SignatureTreatCard({
   onExpand,
   isExpanded = false,
 }: SignatureTreatCardProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const layoutId = `signature-treat-${treat.id}`;
-
   const whatsappUrl = buildWhatsAppUrl(
     `Hi ${BRAND.name}, I'd like to inquire about ordering Signature Treat: ${treat.name} (${BRAND.currencySymbol}${treat.priceInr}).`
   );
 
+  const handleExpand = (event: MouseEvent<HTMLButtonElement>) => {
+    onExpand(rectFromEvent(event));
+  };
+
   return (
-    <motion.article
-      layoutId={prefersReducedMotion ? undefined : layoutId}
-      transition={prefersReducedMotion ? { duration: 0.1 } : APPLE_CARD_SPRING}
+    <article
       className={`group relative flex flex-col justify-between rounded-[1.5rem] border border-[#351C14]/14 bg-[#F7F8E9] p-5 transition-all duration-300 ${
         isExpanded
-          ? 'opacity-0 pointer-events-none'
+          ? 'opacity-45 pointer-events-none'
           : 'hover:-translate-y-1 hover:border-[#1866B7]/45 hover:shadow-[0_14px_32px_rgba(53,28,20,0.1)]'
       }`}
     >
       <button
         type="button"
-        onClick={onExpand}
+        onClick={handleExpand}
         aria-label={`Expand ${treat.name} details`}
         className="absolute inset-0 z-0 rounded-[1.5rem] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#1866B7]"
       />
 
       <div>
-        <motion.div
-          layoutId={prefersReducedMotion ? undefined : `${layoutId}-media`}
+        <div
           className="relative z-10 pointer-events-none aspect-[4/3] w-full overflow-hidden rounded-[1.1rem] bg-[#351C14]/8 border border-[#351C14]/10"
         >
           <img
@@ -57,7 +55,7 @@ export function SignatureTreatCard({
           >
             <Maximize2 className="h-3.5 w-3.5" />
           </span>
-        </motion.div>
+        </div>
 
         <div className="relative z-10 pointer-events-none mt-4 flex items-start justify-between gap-3">
           <div>
@@ -98,6 +96,6 @@ export function SignatureTreatCard({
           <ArrowUpRight className="h-3.5 w-3.5" />
         </a>
       </div>
-    </motion.article>
+    </article>
   );
 }

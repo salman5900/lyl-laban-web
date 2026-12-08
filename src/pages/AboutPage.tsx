@@ -74,7 +74,7 @@ export function AboutPage() {
           <div className="lg:col-span-6">
             <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[#351C14]/14 bg-[#F5F2E6]">
               <img
-                src={assetUrl('assets/story/story-kashta.png')}
+                src={assetUrl('assets/story/story-kashta.webp')}
                 alt="Fresh Egyptian Kashta clotted cream being spooned alongside roasted pistachios"
                 className="h-full w-full object-cover"
               />
@@ -89,7 +89,7 @@ export function AboutPage() {
           <div className="lg:col-span-5">
             <div className="aspect-[4/3] overflow-hidden rounded-[1.75rem] border border-[#F7F8E9]/16">
               <img
-                src={assetUrl('assets/story/story-daily.png')}
+                src={assetUrl('assets/story/story-daily.webp')}
                 alt="Chilled dairy carafe and fresh toppings prepared daily in the Lyl Laban vegetarian kitchen"
                 className="h-full w-full object-cover"
               />
