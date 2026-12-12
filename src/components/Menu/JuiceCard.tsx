@@ -3,7 +3,7 @@ import { ArrowUpRight, Maximize2, MessageCircle } from 'lucide-react';
 import type { Juice } from '@/data/juices';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
-import { rectFromEvent, type OriginRect } from './ExpandedCardModal';
+import { rectFromEvent, type OriginRect } from '@/lib/modalTypes';
 
 interface JuiceCardProps {
   juice: Juice;

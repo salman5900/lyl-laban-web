@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Check } from 'lucide-react';
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { STORY_CARDS, type StoryCard } from '@/data/story';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
 
@@ -80,11 +80,11 @@ function StoryCardFrame({ card, index, total, progress }: StoryCardFrameProps) {
       className="md:sticky"
       style={{ top: `calc(5.75rem + ${index * 16}px)` }}
     >
-      <motion.article
+      <m.article
         style={{ scale }}
         className={`relative origin-top rounded-[1.75rem] md:rounded-[2.25rem] border ${styles.border} ${styles.bg} ${styles.text} shadow-[0_24px_60px_rgba(12,18,32,0.28)]`}
       >
-        <motion.div
+        <m.div
           aria-hidden="true"
           style={{ opacity: scrimOpacity }}
           className="pointer-events-none absolute inset-0 z-20 rounded-[1.75rem] md:rounded-[2.25rem] bg-[#0B0604]"
@@ -142,7 +142,7 @@ function StoryCardFrame({ card, index, total, progress }: StoryCardFrameProps) {
             </div>
           </div>
         </div>
-      </motion.article>
+      </m.article>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { assetUrl } from '@/lib/assetUrl';
 
 /** Pause on the finished mark before the curtain lifts. */
@@ -49,7 +49,7 @@ export function WelcomeCurtain() {
   return (
     <AnimatePresence>
       {visible ? (
-        <motion.div
+        <m.div
           key="welcome-curtain"
           aria-hidden="true"
           data-welcome-curtain="true"
@@ -77,7 +77,7 @@ export function WelcomeCurtain() {
           <span className="absolute bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold tracking-[0.14em] uppercase text-[#5F4336]">
             Tap or press Esc to skip
           </span>
-        </motion.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

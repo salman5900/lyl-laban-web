@@ -1,17 +1,18 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Maximize2, MessageCircle } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { DESSERT_SERIES, type DessertSeriesSlug } from '@/data/desserts';
 import { JUICES_MENU } from '@/data/juices';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
+import { ExpandedCardModal } from '@/components/Menu/ExpandedCardModal';
+import { JuicesPreviewPanel } from './JuicesPreviewPanel';
 import {
-  ExpandedCardModal,
   rectFromEvent,
   type ExpandedMenuItem,
   type OriginRect,
-} from '@/components/Menu/ExpandedCardModal';
+} from '@/lib/modalTypes';
 
 const PREVIEW_JUICES = JUICES_MENU.slice(0, 4);
 
@@ -136,7 +137,7 @@ export function FeaturedMenuPreview() {
                         className="relative aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#351C14]/8 border border-[#351C14]/12"
                       >
                         <AnimatePresence mode="wait">
-                          <motion.img
+                          <m.img
                             key={activeVariant.id}
                             src={activeVariant.image}
                             alt={`${activeSeries.name} — ${activeVariant.name}`}
@@ -238,80 +239,14 @@ export function FeaturedMenuPreview() {
               </div>
             </div>
 
-            {/* Royal Splash Blue Interactive Juices preview card */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-[2rem] bg-[#1866B7] text-[#F7F8E9] p-6 sm:p-8 shadow-[0_20px_48px_rgba(14,71,133,0.22)]">
-              <div>
-                <div className="flex items-center justify-between gap-3 pb-4">
-                  <span className="inline-flex items-center rounded-full bg-[#F7F8E9]/16 px-3.5 py-1 text-xs font-bold tracking-[0.06em] uppercase text-[#F7F8E9]">
-                    Preview Menu · Click Any Drink
-                  </span>
-                  <FssaiVegMark size="sm" />
-                </div>
-
-                <h3 className="font-display-anton text-[2.4rem] sm:text-[2.9rem] leading-[0.88]">
-                  JUICES &amp; THICK SHAKES
-                </h3>
-
-                <p className="mt-3 text-[15px] leading-relaxed text-[#F7F8E9]/88">
-                  Creamy pistachio shakes, Alphonso mango Kashta pours, and chilled hazelnut frappes spun to complement every dessert bowl.
-                </p>
-
-                <ul className="mt-5 space-y-2.5">
-                  {PREVIEW_JUICES.map((juice) => {
-                    const isOpen = expanded?.kind === 'juice' && expanded.id === juice.id;
-                    return (
-                      <li key={juice.id}>
-                        <button
-                          type="button"
-                          onClick={(event) =>
-                            setExpanded({
-                              kind: 'juice',
-                              id: juice.id,
-                              originRect: rectFromEvent(event),
-                            })
-                          }
-                          aria-label={`Expand ${juice.name} drink details`}
-                          className={`group flex w-full items-center gap-3.5 rounded-2xl bg-[#0E4785]/60 border border-[#F7F8E9]/16 p-2.5 pr-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0E4785] hover:border-[#F7F8E9]/38 cursor-pointer ${
-                            isOpen ? 'opacity-45 pointer-events-none' : ''
-                          }`}
-                        >
-                          <div className="h-14 w-16 shrink-0 overflow-hidden rounded-xl">
-                            <img
-                              src={juice.image}
-                              alt={juice.name}
-                              loading="lazy"
-                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
-                          </div>
-                          <div className="min-w-0 flex-1 space-y-0.5">
-                            <p className="font-bold text-sm leading-snug text-[#F7F8E9]">{juice.name}</p>
-                            <p className="text-xs leading-snug text-[#F7F8E9]/82">{juice.highlightNote}</p>
-                          </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="font-display-anton text-xl text-[#F7F8E9] tabular-nums">
-                              {BRAND.currencySymbol}
-                              {juice.priceInr}
-                            </span>
-                            <Maximize2 className="h-3.5 w-3.5 text-[#F7F8E9]/70 transition-transform duration-200 group-hover:scale-110 group-hover:text-[#F7F8E9]" />
-                          </div>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-
-              <div className="mt-7 pt-5 border-t border-[#F7F8E9]/18">
-                <Link
-                  to="/juices"
-                  className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] group flex w-full items-center justify-center gap-2 rounded-full bg-[#F7F8E9] px-6 py-3.5 text-sm font-bold tracking-[0.04em] uppercase text-[#0E4785]"
-                >
-                  <span>EXPLORE JUICES PREVIEW</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </Link>
-              </div>
-            </div>
-          </div>
+          <JuicesPreviewPanel
+            juices={PREVIEW_JUICES}
+            expandedJuiceId={expanded?.kind === 'juice' ? expanded.id : null}
+            onExpandJuice={(id, originRect) =>
+              setExpanded({ kind: 'juice', id, originRect })
+            }
+          />
+        </div>
 
           <ExpandedCardModal
             item={expandedItem}

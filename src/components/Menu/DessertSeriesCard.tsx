@@ -1,10 +1,10 @@
 import type { MouseEvent } from 'react';
 import { ArrowUpRight, Maximize2, MessageCircle } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import type { DessertSeries } from '@/data/desserts';
 import { BRAND, buildWhatsAppUrl } from '@/data/brand';
 import { FssaiVegMark } from '@/components/FssaiVegMark/FssaiVegMark';
-import { rectFromEvent, type OriginRect } from './ExpandedCardModal';
+import { rectFromEvent, type OriginRect } from '@/lib/modalTypes';
 
 interface DessertSeriesCardProps {
   series: DessertSeries;
@@ -57,7 +57,7 @@ export function DessertSeriesCard({
           className="relative z-10 pointer-events-none aspect-[4/3] w-full overflow-hidden rounded-[1.25rem] bg-[#351C14]/8 border border-[#351C14]/10"
         >
           <AnimatePresence mode="wait">
-            <motion.img
+            <m.img
               key={activeVariant.id}
               src={activeVariant.image}
               alt={`${series.name} — ${activeVariant.name}`}

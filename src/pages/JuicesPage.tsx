@@ -6,9 +6,8 @@ import { PageSplitBanner } from '@/components/Layout/PageSplitBanner';
 import { JuiceCard } from '@/components/Menu/JuiceCard';
 import {
   ExpandedCardModal,
-  type ExpandedMenuItem,
-  type OriginRect,
 } from '@/components/Menu/ExpandedCardModal';
+import type { ExpandedMenuItem, OriginRect } from '@/lib/modalTypes';
 
 export function JuicesPage() {
   const [selectedCategory, setSelectedCategory] = useState<(typeof JUICE_CATEGORIES)[number]>('All');

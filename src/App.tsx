@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { LazyMotion, domAnimation } from 'framer-motion';
 import { SiteHeader } from '@/components/Header/SiteHeader';
 import { SiteFooter } from '@/components/Footer/SiteFooter';
 import { ScrollToTop } from '@/components/Layout/ScrollToTop';
@@ -14,7 +15,8 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 
 export function App() {
   return (
-    <ErrorBoundary>
+    <LazyMotion features={domAnimation} strict>
+      <ErrorBoundary>
       <WelcomeCurtain />
       <CustomCursor />
       <BrowserRouter basename={import.meta.env.BASE_URL}>
@@ -41,6 +43,7 @@ export function App() {
         </div>
       </BrowserRouter>
     </ErrorBoundary>
+    </LazyMotion>
   );
 }
 

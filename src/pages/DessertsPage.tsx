@@ -7,9 +7,8 @@ import { DessertSeriesCard } from '@/components/Menu/DessertSeriesCard';
 import { SignatureTreatCard } from '@/components/Menu/SignatureTreatCard';
 import {
   ExpandedCardModal,
-  type ExpandedMenuItem,
-  type OriginRect,
 } from '@/components/Menu/ExpandedCardModal';
+import type { ExpandedMenuItem, OriginRect } from '@/lib/modalTypes';
 
 type FilterSlug = 'all' | DessertSeriesSlug | 'signature-treats';
 

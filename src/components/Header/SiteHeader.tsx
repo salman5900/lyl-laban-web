@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import brandLogo from '@plates/brand-logo.webp';
 import { ContactFillButton } from './ContactFillButton';
 import { FssaiVegMark } from '../FssaiVegMark/FssaiVegMark';
@@ -177,7 +177,7 @@ export function SiteHeader() {
 
       <AnimatePresence>
         {drawerOpen && (
-          <motion.div
+          <m.div
             id="mobile-nav-drawer"
             role="dialog"
             aria-modal="true"
@@ -213,7 +213,7 @@ export function SiteHeader() {
               </div>
               <span className="text-xs font-semibold text-[#5F4336]">Egypt&apos;s Milk Craft</span>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>

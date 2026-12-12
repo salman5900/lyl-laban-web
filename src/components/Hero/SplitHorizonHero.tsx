@@ -1,27 +1,25 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import garnishLeft from '@plates/garnish-bottom-left.webp';
 import garnishRight from '@plates/garnish-bottom-right.webp';
 import { BRAND } from '@/data/brand';
 import { HERO_FLAGSHIPS } from '@/data/desserts';
 import { FssaiVegMark } from '../FssaiVegMark/FssaiVegMark';
+import { HeroMobileView } from './HeroMobileView';
 
 const CYCLE_INTERVAL_MS = 4100;
 
 export function SplitHorizonHero() {
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const [swipeDir, setSwipeDir] = useState<1 | -1>(1);
   const [entranceDone, setEntranceDone] = useState(Boolean(prefersReducedMotion));
   const [paused, setPaused] = useState(false);
 
   const activeItem = HERO_FLAGSHIPS[activeIndex];
-  const mobileSwipeRef = useRef<{ x: number; y: number } | null>(null);
 
   const stepFlagship = (delta: 1 | -1) => {
-    setSwipeDir(delta);
     setActiveIndex((prev) => (prev + delta + HERO_FLAGSHIPS.length) % HERO_FLAGSHIPS.length);
   };
 
@@ -83,28 +81,28 @@ export function SplitHorizonHero() {
             style={{ left: '9.88%', top: '16.5%', width: '80.96%', height: '27.6%' }}
             className="absolute flex items-center justify-center overflow-hidden"
           >
-            <motion.h1
+            <m.h1
               initial={prefersReducedMotion ? false : { y: '105%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="font-display-anton text-[#0E4785] text-[clamp(6.8rem,15.6vw,14.2rem)] leading-[0.88] tracking-[0.012em] whitespace-nowrap"
             >
               EGYPT&apos;S MILK
-            </motion.h1>
+            </m.h1>
           </div>
 
           <div
             style={{ left: '5.38%', top: '43.6%', width: '89.68%', height: '26.32%' }}
             className="absolute flex items-end justify-center overflow-hidden"
           >
-            <motion.p
+            <m.p
               initial={prefersReducedMotion ? false : { y: '105%' }}
               animate={{ y: '0%' }}
               transition={{ duration: 0.48, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="font-display-anton hero-stroke-blue text-[clamp(6.4rem,15.2vw,13.8rem)] leading-[0.84] tracking-[0.012em] whitespace-nowrap"
             >
               CRAFTED FRESH
-            </motion.p>
+            </m.p>
           </div>
         </div>
 
@@ -124,7 +122,7 @@ export function SplitHorizonHero() {
             className="absolute"
           />
 
-          <motion.img
+          <m.img
             src={garnishLeft}
             alt=""
             aria-hidden="true"
@@ -138,7 +136,7 @@ export function SplitHorizonHero() {
             className="absolute object-cover select-none"
             draggable={false}
           />
-          <motion.img
+          <m.img
             src={garnishRight}
             alt=""
             aria-hidden="true"
@@ -153,20 +151,20 @@ export function SplitHorizonHero() {
             draggable={false}
           />
 
-          <motion.div
+          <m.div
             initial={prefersReducedMotion ? false : { y: 40, opacity: 0.9 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.52, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
             style={{ left: '29.5%', top: '22.5%', width: '41%', height: '60.5%' }}
             className="absolute flex items-center justify-center"
           >
-            <motion.div
+            <m.div
               animate={prefersReducedMotion ? undefined : { y: [-5, 5, -5] }}
               transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
               className="w-full h-full flex items-center justify-center"
             >
               <AnimatePresence mode="wait">
-                <motion.img
+                <m.img
                   key={activeItem.id}
                   src={activeItem.image}
                   alt={activeItem.alt}
@@ -186,12 +184,12 @@ export function SplitHorizonHero() {
                   draggable={false}
                 />
               </AnimatePresence>
-            </motion.div>
-          </motion.div>
+            </m.div>
+          </m.div>
         </div>
 
         {/* Z-30 Lower Royal Splash Blue anchor controls */}
-        <motion.div
+        <m.div
           initial={prefersReducedMotion ? false : { y: 16, opacity: 0.9 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.42, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
@@ -244,7 +242,7 @@ export function SplitHorizonHero() {
                   className="group flex h-7 w-5 items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F7F8E9] cursor-pointer"
                 >
                   <span
-                    className={`block rounded-full transition-all duration-300 ${
+                    className={`block rounded-full transition-[width,height,background-color] duration-300 ${
                       isSelected
                         ? 'h-3 w-3 bg-[#F7F8E9]'
                         : 'h-2.5 w-2.5 bg-[#F7F8E9]/45 group-hover:bg-[#F7F8E9]/85'
@@ -284,154 +282,28 @@ export function SplitHorizonHero() {
               type="button"
               onClick={scrollToStory}
               aria-label="Scroll to Real Kashta Craft story section"
-              className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] border-b-2 border-dashed border-transparent shadow-[0_-6px_22px_rgba(20,12,8,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 group-hover:border-[#F7F8E9]/65 group-active:-translate-y-1 cursor-pointer"
+              className="relative z-10 flex h-full w-full flex-col items-center justify-center gap-0.5 rounded-t-[3.25rem] bg-[#351C14] pt-[6px] pb-[4px] text-[#F7F8E9] border-b-2 border-dashed border-transparent shadow-[0_-6px_22px_rgba(20,12,8,0.18)] transition-[transform,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 group-hover:border-[#F7F8E9]/65 group-active:-translate-y-1 cursor-pointer"
             >
               <span
                 aria-hidden="true"
-                className="h-1 w-9 rounded-full bg-[#F7F8E9]/45 transition-all duration-300 group-hover:w-14 group-hover:bg-[#F7F8E9]/90"
+                className="h-1 w-9 rounded-full bg-[#F7F8E9]/45 transition-[width,background-color] duration-300 group-hover:w-14 group-hover:bg-[#F7F8E9]/90"
               />
               <span className="font-display-anton text-[22px] lg:text-[27px] tracking-[0.04em] leading-none">
                 REAL KASHTA CRAFT
               </span>
             </button>
           </div>
-        </motion.div>
+        </m.div>
       </div>
 
-      {/* Mobile clean stacked Option B layout (< 768px) */}
-      <div className="flex md:hidden relative z-20 h-full min-h-[700px] flex-col justify-between pt-24">
-        <div className="relative flex-1 flex flex-col items-center justify-center px-3 pt-2">
-          <div className="relative z-10 w-full text-center select-none pointer-events-none">
-            <h1 className="font-display-anton text-[#0E4785] text-[clamp(3.4rem,16.5vw,5.1rem)] leading-[0.88]">
-              EGYPT&apos;S MILK
-            </h1>
-            <p className="font-display-anton hero-stroke-blue text-[clamp(3.2rem,15.5vw,4.9rem)] leading-[0.88] mt-1">
-              CRAFTED FRESH
-            </p>
-          </div>
-
-          <div
-            onPointerDown={(event) => {
-              mobileSwipeRef.current = { x: event.clientX, y: event.clientY };
-              setPaused(true);
-            }}
-            onPointerUp={(event) => {
-              const start = mobileSwipeRef.current;
-              mobileSwipeRef.current = null;
-              setPaused(false);
-              if (!start) return;
-              const dx = event.clientX - start.x;
-              const dy = event.clientY - start.y;
-              if (Math.abs(dx) >= 30 && Math.abs(dx) >= Math.abs(dy)) {
-                stepFlagship(dx < 0 ? 1 : -1);
-              }
-            }}
-            onPointerCancel={() => {
-              mobileSwipeRef.current = null;
-              setPaused(false);
-            }}
-            className="relative z-20 -mt-10 -mb-6 w-[278px] h-[258px] flex items-center justify-center touch-pan-y select-none cursor-grab active:cursor-grabbing"
-          >
-            <AnimatePresence mode="wait" custom={swipeDir}>
-              <motion.div
-                key={activeItem.id}
-                custom={swipeDir}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1, rotate: -6 }
-                    : { opacity: 0, x: swipeDir * 44, y: 6, rotate: -6 - swipeDir * 3 }
-                }
-                animate={{ opacity: 1, x: 0, y: 0, rotate: -6 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, x: -swipeDir * 44, y: -6, rotate: -6 + swipeDir * 3 }
-                }
-                transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                className="flex h-full w-full items-center justify-center pointer-events-none"
-              >
-                <img
-                  src={activeItem.image}
-                  alt={activeItem.alt}
-                  draggable={false}
-                  className="max-h-full max-w-full object-contain drop-shadow-[0_18px_28px_rgba(12,24,48,0.38)]"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center gap-3.5 bg-[#1866B7] px-4 pt-9 pb-0">
-          <div className="flex flex-col items-center gap-2.5 w-full">
-            <Link
-              to={`/desserts?series=${activeItem.seriesSlug}`}
-              className="btn-liquid [--btn-liquid-bg:#0E4785] [--btn-liquid-ink:#F7F8E9] inline-flex items-center justify-center gap-1.5 rounded-full bg-[#F7F8E9] px-5 py-2 text-xs font-bold tracking-[0.02em] uppercase text-[#351C14] tabular-nums"
-            >
-              <span>{activeItem.seriesName}</span>
-              <span aria-hidden="true">·</span>
-              <span>{activeItem.variantName}</span>
-              <span aria-hidden="true">·</span>
-              <span>₹{activeItem.priceInr}</span>
-            </Link>
-
-            <div className="flex items-center gap-2" role="group" aria-label="Switch flagship dessert">
-              {HERO_FLAGSHIPS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Show ${item.seriesName}`}
-                  aria-pressed={idx === activeIndex}
-                  className="p-1.5"
-                >
-                  <span
-                    className={`block h-2.5 w-2.5 rounded-full ${
-                      idx === activeIndex ? 'bg-[#F7F8E9]' : 'bg-[#F7F8E9]/45'
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex w-full items-center justify-between gap-2 pb-1">
-            <div className="flex items-center gap-2 text-[#F7F8E9]">
-              <FssaiVegMark size="sm" />
-              <span className="text-[11px] font-bold tracking-[0.06em] uppercase">
-                {BRAND.fssaiPromise}
-              </span>
-            </div>
-
-            <Link
-              to="/desserts"
-              className="btn-liquid [--btn-liquid-bg:#351C14] [--btn-liquid-ink:#F7F8E9] inline-flex items-center gap-1.5 rounded-full bg-[#F7F8E9] px-4 py-2 text-xs font-bold tracking-[0.04em] uppercase text-[#351C14]"
-            >
-              <span>EXPLORE MENU</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="group relative w-full max-w-[320px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-3 bg-[#221009] border-t-2 border-dashed border-[#F7F8E9]/55 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-            />
-            <button
-              type="button"
-              onClick={scrollToStory}
-              className="relative z-10 flex w-full flex-col items-center gap-1 rounded-t-[2.25rem] bg-[#351C14] px-5 pt-3 pb-2 text-center text-[#F7F8E9] border-b-2 border-dashed border-transparent shadow-[0_-4px_18px_rgba(20,12,8,0.18)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2 group-hover:border-[#F7F8E9]/65 group-active:-translate-y-0.5 cursor-pointer"
-            >
-              <span
-                aria-hidden="true"
-                className="h-1 w-8 rounded-full bg-[#F7F8E9]/45 transition-all duration-300 group-hover:w-12 group-hover:bg-[#F7F8E9]/90"
-              />
-              <span className="font-display-anton text-2xl tracking-[0.02em] leading-none">
-                REAL KASHTA CRAFT
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <HeroMobileView
+        activeIndex={activeIndex}
+        setActiveIndex={setActiveIndex}
+        onStep={stepFlagship}
+        onPauseChange={setPaused}
+        onScrollToStory={scrollToStory}
+        prefersReducedMotion={Boolean(prefersReducedMotion)}
+      />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 
 interface ContactFillButtonProps {
   to?: string;
@@ -26,7 +26,7 @@ export function ContactFillButton({
   const [pressed, setPressed] = useState(false);
 
   return (
-    <motion.div
+    <m.div
       className={`inline-flex ${className}`}
       whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
       transition={{ type: 'spring', stiffness: 520, damping: 28 }}
@@ -63,6 +63,6 @@ export function ContactFillButton({
         />
         <span className="relative z-10 whitespace-nowrap leading-none">{label}</span>
       </Link>
-    </motion.div>
+    </m.div>
   );
 }
